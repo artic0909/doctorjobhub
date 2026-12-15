@@ -9,7 +9,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-script: 'Caveat', cursive;
+
+    --color-brand-navy: #0f2d59;
+    --color-brand-blue: #0b5ed7;
+    --color-brand-blue-dark: #084298;
+    --color-brand-green: #0e8a4e;
+    --color-brand-green-dark: #0a6e3d;
+    --color-brand-ice: #eef5fc;
+    --color-brand-ice-border: #d7e5f5;
 
     --color-zinc-50: #fafafa;
     --color-zinc-100: #f5f5f5;
