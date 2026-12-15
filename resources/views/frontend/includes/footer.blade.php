@@ -1,71 +1,98 @@
-<footer id="contact-footer" class="mt-10 border-t border-[#d7e5f5] bg-[#0b2347] text-slate-200">
-    <div class="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {{-- Brand Info --}}
-            <div class="space-y-4">
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20">
-                        <svg class="h-6 w-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M20 35C20 35 6 26.2 6 15.2C6 10.1 9.9 6 14.8 6C17.6 6 20 7.4 20 7.4C20 7.4 22.4 6 25.2 6C30.1 6 34 10.1 34 15.2C34 26.2 20 35 20 35Z" stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M14.5 14.5V19.5C14.5 22.3 16.7 24.5 19.5 24.5C22.3 24.5 24.5 22.3 24.5 19.5V16.5" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
-                            <circle cx="24.5" cy="14.5" r="2.2" fill="#34d399"/>
-                        </svg>
-                    </span>
-                    <span class="text-xl font-extrabold tracking-tight text-white">DrJobHub</span>
+<footer id="contact-footer" role="contentinfo" class="border-t border-slate-200 bg-[#0b172a] text-slate-300">
+    <div class="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-6">
+            {{-- Brand & Contact Column --}}
+            <div class="lg:col-span-2">
+                <a href="{{ route('home') }}" class="inline-flex rounded-lg bg-white p-2 shadow-xs" aria-label="DrJobHub Home">
+                    <img src="{{ asset('logo.png') }}"
+                         alt="DrJobHub.co.in – Healthcare Recruitment Platform"
+                         class="h-12 w-auto object-contain"
+                         width="160" height="48" loading="lazy">
                 </a>
-                <p class="text-sm leading-relaxed text-slate-300">
-                    India’s dedicated healthcare recruitment platform connecting qualified doctors with verified hospitals for a healthier future.
+                <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+                    DrJobHub.co.in is India’s dedicated healthcare recruitment platform connecting KYC-verified doctors with accredited hospitals for medical jobs, CV search, and transparent hiring.
                 </p>
-                <div class="pt-1 text-sm text-slate-300">
-                    <a href="mailto:admin@drjobhub.com" class="inline-flex items-center gap-2 font-medium text-sky-300 hover:text-white transition-colors">
-                        <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                        </svg>
-                        admin@drjobhub.com
-                    </a>
+                <div class="mt-4 space-y-1.5 text-sm text-slate-300">
+                    <p>
+                        <span class="text-slate-500">Email:</span>
+                        <a href="mailto:admin@drjobhub.com" class="font-medium text-sky-400 hover:text-sky-300 hover:underline">admin@drjobhub.com</a>
+                    </p>
+                    <p class="text-xs text-slate-500">Pan-India Medical &amp; Hospital Job Network</p>
                 </div>
             </div>
 
             {{-- For Doctors --}}
-            <div>
-                <h2 class="text-sm font-bold uppercase tracking-wider text-white">For Doctors</h2>
-                <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
-                    <li><a href="#job-search" class="hover:text-white transition-colors">Search Hospital Jobs</a></li>
-                    <li><a href="#specialities" class="hover:text-white transition-colors">Jobs by Speciality</a></li>
-                    <li><a href="#job-search" class="hover:text-white transition-colors">Jobs by State &amp; City</a></li>
-                    <li><a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#register-doctor' }}" class="hover:text-white transition-colors">Doctor Registration &amp; CV Upload</a></li>
+            <nav aria-label="For Doctors links">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-white">For Doctors</h2>
+                <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+                    <li><a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#register-doctor' }}" class="hover:text-white transition-colors">Doctor Registration</a></li>
+                    <li><a href="{{ Route::has('login') ? route('login') : '#register-doctor' }}" class="hover:text-white transition-colors">Doctor Login</a></li>
+                    <li><a href="#job-search" class="hover:text-white transition-colors">Find Hospital Jobs</a></li>
                     <li><a href="#latest-vacancies" class="hover:text-white transition-colors">Latest Vacancies</a></li>
+                    <li><a href="#job-alerts" class="hover:text-white transition-colors">Job Alerts (Email/SMS)</a></li>
+                    <li><a href="#dashboards" class="hover:text-white transition-colors">CV Builder &amp; Upload</a></li>
                 </ul>
-            </div>
+            </nav>
 
             {{-- For Hospitals --}}
-            <div>
-                <h2 class="text-sm font-bold uppercase tracking-wider text-white">For Hospitals</h2>
-                <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
-                    <li><a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}" class="hover:text-white transition-colors">Hospital Registration &amp; KYC</a></li>
-                    <li><a href="#for-hospitals" class="hover:text-white transition-colors">Post a Medical Vacancy</a></li>
-                    <li><a href="#for-hospitals" class="hover:text-white transition-colors">Find Qualified Doctors</a></li>
-                    <li><a href="#why-choose" class="hover:text-white transition-colors">Hospital Directory</a></li>
-                    <li><a href="#why-choose" class="hover:text-white transition-colors">Subscription Plans &amp; Credits</a></li>
+            <nav aria-label="For Hospitals links">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-white">For Hospitals</h2>
+                <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+                    <li><a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}" class="hover:text-white transition-colors">Hospital Registration</a></li>
+                    <li><a href="{{ Route::has('login') ? route('login') : '#register-hospital' }}" class="hover:text-white transition-colors">Hospital Login</a></li>
+                    <li><a href="#find-doctors" class="hover:text-white transition-colors">Find Doctors</a></li>
+                    <li><a href="#featured-hospitals" class="hover:text-white transition-colors">Hospital Directory</a></li>
+                    <li><a href="#pricing-plans" class="hover:text-white transition-colors">Subscription Plans</a></li>
+                    <li><a href="#featured-hospitals" class="hover:text-white transition-colors">Advertise Hospital</a></li>
                 </ul>
-            </div>
+            </nav>
 
-            {{-- Quick Links & Legal --}}
-            <div>
-                <h2 class="text-sm font-bold uppercase tracking-wider text-white">Company &amp; Legal</h2>
-                <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
-                    <li><a href="#why-choose" class="hover:text-white transition-colors">About Us</a></li>
+            {{-- Jobs by Location --}}
+            <nav aria-label="Jobs by Location">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-white">Jobs by City</h2>
+                <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+                    <li><a href="{{ route('home', ['location' => 'mumbai']) }}#latest-vacancies" class="hover:text-white transition-colors">Doctor Jobs in Mumbai</a></li>
+                    <li><a href="{{ route('home', ['location' => 'delhi-ncr']) }}#latest-vacancies" class="hover:text-white transition-colors">Doctor Jobs in Delhi NCR</a></li>
+                    <li><a href="{{ route('home', ['location' => 'bengaluru']) }}#latest-vacancies" class="hover:text-white transition-colors">Doctor Jobs in Bengaluru</a></li>
+                    <li><a href="{{ route('home', ['location' => 'kolkata']) }}#latest-vacancies" class="hover:text-white transition-colors">Doctor Jobs in Kolkata</a></li>
+                    <li><a href="{{ route('home', ['location' => 'hyderabad']) }}#latest-vacancies" class="hover:text-white transition-colors">Doctor Jobs in Hyderabad</a></li>
+                    <li><a href="{{ route('home', ['location' => 'chennai']) }}#latest-vacancies" class="hover:text-white transition-colors">Doctor Jobs in Chennai</a></li>
+                </ul>
+            </nav>
+
+            {{-- Company & Legal --}}
+            <nav aria-label="Company and Legal links">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-white">Company &amp; Legal</h2>
+                <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+                    <li><a href="#verification" class="hover:text-white transition-colors">About Us &amp; Trust</a></li>
                     <li><a href="#contact-footer" class="hover:text-white transition-colors">Contact Us</a></li>
-                    <li><a href="#how-it-works" class="hover:text-white transition-colors">How DrJobHub Works</a></li>
+                    <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+                    <li><a href="#pricing-plans" class="hover:text-white transition-colors">Credits &amp; Billing</a></li>
                     <li><a href="{{ url('/privacy-policy') }}" class="hover:text-white transition-colors">Privacy Policy</a></li>
                     <li><a href="{{ url('/terms-and-conditions') }}" class="hover:text-white transition-colors">Terms &amp; Conditions</a></li>
                 </ul>
+            </nav>
+        </div>
+
+        {{-- SEO Specialities Bar --}}
+        <div class="mt-10 border-t border-slate-800 pt-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Popular Medical Job Categories</p>
+            <div class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-500">
+                @foreach (['Cardiology Jobs', 'Paediatrics Jobs', 'Radiology Jobs', 'General Medicine Jobs', 'General Surgery Jobs', 'Orthopaedics Jobs', 'Gynaecology Jobs', 'Neurology Jobs', 'Emergency Medicine Jobs', 'Anaesthesiology Jobs', 'MBBS Doctor Jobs', 'MD / DNB Vacancies'] as $seoLink)
+                    <a href="{{ route('home', ['speciality' => \Illuminate\Support\Str::slug(str_replace(' Jobs', '', $seoLink))]) }}#latest-vacancies" class="hover:text-slate-300 transition-colors">{{ $seoLink }}</a>
+                @endforeach
             </div>
         </div>
 
-        <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
+        <div class="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
             <p>&copy; {{ date('Y') }} DrJobHub.co.in. All rights reserved.</p>
-            <p>Verified Doctors &bull; Verified Hospitals &bull; Better Healthcare Together</p>
+            <p>
+                <a href="{{ url('/privacy-policy') }}" class="hover:text-slate-300">Privacy</a>
+                <span class="mx-2">&bull;</span>
+                <a href="{{ url('/terms-and-conditions') }}" class="hover:text-slate-300">Terms</a>
+                <span class="mx-2">&bull;</span>
+                <a href="mailto:admin@drjobhub.com" class="hover:text-slate-300">Support</a>
+            </p>
         </div>
     </div>
 </footer>
