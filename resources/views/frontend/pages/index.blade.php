@@ -149,97 +149,62 @@
 
 @section('content')
     {{-- ======================================================
-         1. EYE-CATCHING SPLIT HERO (Deep Navy + Live Portal Preview)
+         1. HERO SECTION (Real Hospital & Doctor Background Image + Dual CTAs)
     ======================================================= --}}
-    <section class="relative bg-[#0b1f3a] text-white" aria-labelledby="hero-heading">
-        {{-- Subtle architectural grid pattern (CSS only, zero blurry orbs) --}}
-        <div class="pointer-events-none absolute inset-0 opacity-[0.06]" style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 40px 40px;" aria-hidden="true"></div>
+    <section class="relative overflow-hidden border-b border-slate-200 bg-[#edf4fb]" aria-labelledby="hero-heading">
+        {{-- Background Image --}}
+        <img src="{{ asset('images/hero-bg.jpg') }}"
+             alt="Smiling Indian female doctor in front of a modern hospital building"
+             class="pointer-events-none absolute inset-0 h-full w-full object-cover object-right md:object-[80%_center]"
+             width="1600" height="900" fetchpriority="high">
 
-        <div class="relative mx-auto max-w-[1200px] px-4 pb-20 pt-12 sm:px-6 lg:px-8 lg:pb-24 lg:pt-16">
-            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                {{-- Left Column --}}
-                <div class="lg:col-span-7">
-                    <p class="inline-block border-l-2 border-emerald-400 pl-3 text-xs font-semibold uppercase tracking-widest text-emerald-300">
-                        India’s Healthcare Recruitment Platform
-                    </p>
+        {{-- Responsive contrast scrim so headline & CTA cards remain sharp on every screen --}}
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/25 lg:from-white/85 lg:via-white/55 lg:to-transparent" aria-hidden="true"></div>
 
-                    <h1 id="hero-heading" class="mt-4 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[3.1rem]">
-                        Connecting Verified Doctors with Leading Hospitals.
-                    </h1>
+        <div class="relative mx-auto max-w-[1200px] px-4 pb-20 pt-12 sm:px-6 lg:px-8 lg:pb-28 lg:pt-16">
+            <div class="max-w-[660px]">
+                <p class="inline-block border-l-2 border-[#0f766e] pl-3 text-xs font-semibold uppercase tracking-widest text-[#0f766e]">
+                    India’s Healthcare Recruitment Platform
+                </p>
 
-                    <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-[17px]">
-                        One trusted platform for medical job discovery, Mobile OTP doctor onboarding, PDF CV search, KYC verification, and direct hospital hiring across India.
-                    </p>
+                <h1 id="hero-heading" class="mt-3 text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl lg:text-[3.25rem]">
+                    Connecting Doctors with <span class="text-[#0f766e]">Hospitals</span>
+                </h1>
 
-                    <div class="mt-7 flex flex-wrap items-center gap-3">
-                        <a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#register-doctor' }}"
-                           class="inline-flex items-center justify-center rounded-md bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500">
+                <p class="mt-3.5 max-w-[540px] text-base leading-relaxed text-slate-700 sm:text-[17px]">
+                    Discover verified medical vacancies across India or hire qualified doctors faster through KYC-verified profiles and direct CV access.
+                </p>
+
+                {{-- Two Prominent Role CTA Cards --}}
+                <div class="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                    <article id="register-doctor" class="flex flex-col justify-between rounded-lg border border-slate-200 bg-white/95 p-4 shadow-sm backdrop-blur-xs transition hover:border-[#0f766e]/60">
+                        <div>
+                            <h2 class="text-[16px] font-bold text-slate-900">I am a Doctor</h2>
+                            <p class="mt-1 text-xs leading-relaxed text-slate-600">Find medical jobs matching your qualification, speciality, and city.</p>
+                        </div>
+                        <a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#latest-vacancies' }}"
+                           class="mt-3.5 inline-flex w-full items-center justify-center rounded-md bg-[#0f766e] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0d625c]">
                             Register as Doctor &rarr;
                         </a>
-                        <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}"
-                           class="inline-flex items-center justify-center rounded-md border border-slate-400/50 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20">
-                            Register Hospital &amp; Post Job
-                        </a>
-                    </div>
+                    </article>
 
-                    {{-- Quick Proof Points --}}
-                    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-300">
-                        <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> Mobile OTP Sign-up</span>
-                        <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> KYC Verified Network</span>
-                        <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> 1 Free Hospital CV Unlock</span>
-                    </div>
+                    <article id="register-hospital" class="flex flex-col justify-between rounded-lg border border-slate-200 bg-white/95 p-4 shadow-sm backdrop-blur-xs transition hover:border-[#0a4d9c]/60">
+                        <div>
+                            <h2 class="text-[16px] font-bold text-slate-900">I represent a Hospital</h2>
+                            <p class="mt-1 text-xs leading-relaxed text-slate-600">Post verified vacancies and unlock your first doctor CV free.</p>
+                        </div>
+                        <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#hospital-ads' }}"
+                           class="mt-3.5 inline-flex w-full items-center justify-center rounded-md bg-[#0a4d9c] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#083d7c]">
+                            Register Hospital &rarr;
+                        </a>
+                    </article>
                 </div>
 
-                {{-- Right Column: Realistic Mini Portal UI Preview --}}
-                <div class="lg:col-span-5">
-                    <div class="overflow-hidden rounded-lg border border-slate-700 bg-white text-slate-900 shadow-2xl">
-                        {{-- Mock Window Top Bar --}}
-                        <div class="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2.5">
-                            <span class="text-xs font-semibold text-slate-700">Live Recruitment Feed</span>
-                            <span class="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-                                Verified &bull; India
-                            </span>
-                        </div>
-
-                        <div class="divide-y divide-slate-100">
-                            <div class="flex items-center justify-between gap-3 px-4 py-3">
-                                <div class="min-w-0">
-                                    <p class="truncate text-sm font-semibold text-slate-900">Consultant Cardiologist</p>
-                                    <p class="truncate text-xs text-slate-500">Apollo Hospital &bull; Mumbai &bull; MD/DNB</p>
-                                </div>
-                                <span class="shrink-0 rounded border border-slate-200 px-2 py-1 text-[11px] font-semibold text-[#0a4d9c]">₹2.5–4L</span>
-                            </div>
-                            <div class="flex items-center justify-between gap-3 px-4 py-3">
-                                <div class="min-w-0">
-                                    <p class="truncate text-sm font-semibold text-slate-900">Senior Paediatrician</p>
-                                    <p class="truncate text-xs text-slate-500">City Care Hospital &bull; Delhi NCR &bull; 5+ yrs</p>
-                                </div>
-                                <span class="shrink-0 rounded border border-slate-200 px-2 py-1 text-[11px] font-semibold text-[#0a4d9c]">₹1.8–2.8L</span>
-                            </div>
-                            <div class="flex items-center justify-between gap-3 px-4 py-3">
-                                <div class="min-w-0">
-                                    <p class="truncate text-sm font-semibold text-slate-900">Emergency Medicine Officer</p>
-                                    <p class="truncate text-xs text-slate-500">Medanta Care &bull; Bengaluru &bull; MBBS/DNB</p>
-                                </div>
-                                <span class="shrink-0 rounded border border-slate-200 px-2 py-1 text-[11px] font-semibold text-[#0a4d9c]">₹90K–1.4L</span>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-3 divide-x divide-slate-200 border-t border-slate-200 bg-slate-50 text-center">
-                            <div class="py-3">
-                                <p class="text-sm font-bold text-slate-900">28+ States</p>
-                                <p class="text-[11px] text-slate-500">Coverage</p>
-                            </div>
-                            <div class="py-3">
-                                <p class="text-sm font-bold text-emerald-700">KYC Only</p>
-                                <p class="text-[11px] text-slate-500">Approved</p>
-                            </div>
-                            <div class="py-3">
-                                <p class="text-sm font-bold text-[#0a4d9c]">1 Free CV</p>
-                                <p class="text-[11px] text-slate-500">For Hospitals</p>
-                            </div>
-                        </div>
-                    </div>
+                {{-- Quick Proof Points --}}
+                <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-700">
+                    <span class="inline-flex items-center gap-1.5"><span class="text-[#0f766e]">&#10003;</span> Mobile OTP Sign-up</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="text-[#0f766e]">&#10003;</span> KYC Verified Network</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="text-[#0f766e]">&#10003;</span> 1 Free Hospital CV Unlock</span>
                 </div>
             </div>
         </div>
@@ -334,6 +299,75 @@
     </section>
 
     {{-- ======================================================
+         2B. HOSPITAL ADVERTISEMENTS BANNER SPACE (Directly below Hero)
+         PDF Req #5: "Advertisement of hospitals"
+    ======================================================= --}}
+    <section id="hospital-ads" class="border-b border-slate-200 bg-slate-50/70" aria-labelledby="hospital-ads-heading">
+        <div class="mx-auto max-w-[1200px] px-4 pb-8 pt-10 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <h2 id="hospital-ads-heading" class="text-sm font-bold uppercase tracking-wider text-slate-900">Hospital Advertisements</h2>
+                    <span class="rounded border border-slate-300 bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Sponsored</span>
+                </div>
+                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : 'mailto:admin@drjobhub.com' }}" class="text-xs font-semibold text-[#0a4d9c] hover:underline">
+                    Book ad space &rarr;
+                </a>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+                {{-- Ad Slot 1 --}}
+                <a href="#latest-vacancies" class="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-4 transition hover:border-[#0a4d9c]">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="rounded bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-[#0a4d9c]">Featured Ad</span>
+                            <span class="text-[11px] font-medium text-[#0f766e]">&#10003; Verified</span>
+                        </div>
+                        <h3 class="mt-2.5 text-sm font-bold text-slate-900 group-hover:text-[#0a4d9c]">Apollo Multispeciality</h3>
+                        <p class="mt-0.5 text-xs text-slate-500">Mumbai &bull; NABH Accredited</p>
+                        <p class="mt-2 text-xs font-medium text-slate-700">Hiring Cardiologists &amp; ICU Specialists</p>
+                    </div>
+                    <span class="mt-3 text-xs font-semibold text-[#0a4d9c]">View openings &rarr;</span>
+                </a>
+
+                {{-- Ad Slot 2 --}}
+                <a href="#latest-vacancies" class="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-4 transition hover:border-[#0a4d9c]">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="rounded bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-[#0a4d9c]">Featured Ad</span>
+                            <span class="text-[11px] font-medium text-[#0f766e]">&#10003; Verified</span>
+                        </div>
+                        <h3 class="mt-2.5 text-sm font-bold text-slate-900 group-hover:text-[#0a4d9c]">City Care Super Speciality</h3>
+                        <p class="mt-0.5 text-xs text-slate-500">Delhi NCR &bull; 350+ Beds</p>
+                        <p class="mt-2 text-xs font-medium text-slate-700">Urgent openings in Paediatrics &amp; OB-GYN</p>
+                    </div>
+                    <span class="mt-3 text-xs font-semibold text-[#0a4d9c]">View openings &rarr;</span>
+                </a>
+
+                {{-- Ad Slot 3 --}}
+                <a href="#latest-vacancies" class="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-4 transition hover:border-[#0a4d9c]">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="rounded bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-[#0a4d9c]">Featured Ad</span>
+                            <span class="text-[11px] font-medium text-[#0f766e]">&#10003; Verified</span>
+                        </div>
+                        <h3 class="mt-2.5 text-sm font-bold text-slate-900 group-hover:text-[#0a4d9c]">Medanta Care Centre</h3>
+                        <p class="mt-0.5 text-xs text-slate-500">Bengaluru &bull; Tertiary Care</p>
+                        <p class="mt-2 text-xs font-medium text-slate-700">Emergency &amp; Neurology Consultants</p>
+                    </div>
+                    <span class="mt-3 text-xs font-semibold text-[#0a4d9c]">View openings &rarr;</span>
+                </a>
+
+                {{-- Open Ad Placement Slot --}}
+                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : 'mailto:admin@drjobhub.com' }}" class="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white/70 p-4 text-center transition hover:border-[#0a4d9c] hover:bg-white">
+                    <span class="text-xs font-bold text-slate-800">Advertise Your Hospital Here</span>
+                    <span class="mt-1 text-[11px] text-slate-500">Reach verified doctors across India with featured banner slots</span>
+                    <span class="mt-2.5 rounded-md border border-[#0a4d9c] px-3 py-1 text-xs font-semibold text-[#0a4d9c]">Promote Hospital</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {{-- ======================================================
          3. PLATFORM SUMMARY BAR (Crisp Hairline Dividers)
     ======================================================= --}}
     <section class="border-b border-slate-200 bg-white" aria-label="Platform highlights">
@@ -370,7 +404,9 @@
                         <h2 id="vacancies-heading" class="text-xl font-bold tracking-tight text-slate-900">Latest medical vacancies</h2>
                         <p class="mt-0.5 text-sm text-slate-500">Admin-approved hospital job postings across India</p>
                     </div>
-                    <a href="#browse-directory" class="text-sm font-medium text-[#0a4d9c] hover:underline">View directory &rarr;</a>
+                    <a href="{{ Route::has('jobs.index') ? route('jobs.index') : url('/jobs') }}" class="inline-flex shrink-0 items-center rounded-md border border-[#0a4d9c] px-3.5 py-1.5 text-xs font-semibold text-[#0a4d9c] transition hover:bg-[#0a4d9c] hover:text-white">
+                        View All Jobs &rarr;
+                    </a>
                 </div>
 
                 @php
@@ -418,10 +454,16 @@
                         </article>
                     @endforeach
                 </div>
+
+                <div class="mt-5 flex justify-end">
+                    <a href="{{ Route::has('jobs.index') ? route('jobs.index') : url('/jobs') }}" class="inline-flex items-center gap-1.5 rounded-md bg-[#0a4d9c] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#083d7c]">
+                        View All Jobs &rarr;
+                    </a>
+                </div>
             </div>
 
             <aside class="space-y-5 lg:col-span-4">
-                <div id="register-hospital" class="rounded-lg border border-slate-200 bg-slate-50 p-5">
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-5">
                     <p class="text-xs font-semibold uppercase tracking-wider text-[#0a4d9c]">For Hospitals</p>
                     <h2 class="mt-1 text-lg font-bold text-slate-900">Post vacancies &amp; unlock 1 free CV</h2>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600">
@@ -438,7 +480,7 @@
                     </div>
                 </div>
 
-                <div id="register-doctor" class="rounded-lg border border-slate-200 bg-white p-5">
+                <div class="rounded-lg border border-slate-200 bg-white p-5">
                     <p class="text-xs font-semibold uppercase tracking-wider text-[#0f766e]">For Doctors</p>
                     <h2 class="mt-1 text-base font-bold text-slate-900">Free doctor profile &amp; job alerts</h2>
                     <ul class="mt-3 space-y-2 text-sm text-slate-600">
@@ -799,8 +841,63 @@
         </div>
     </section>
 
+
+
     {{-- ======================================================
-         13. SEO DIRECTORY (Location, Qualification & Department)
+         13. FAQ + CLEAN FINAL CTA
+    ======================================================= --}}
+    <section id="faq" class="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="text-xl font-bold tracking-tight text-slate-900">Frequently asked questions</h2>
+
+        @php
+            $faqs = [
+                ['q' => 'How can doctors register and upload their CV on DrJobHub?', 'a' => 'Doctors register using Mobile OTP verification, select their qualification and speciality, submit KYC details, and either build an online CV or upload a PDF CV.'],
+                ['q' => 'How does DrJobHub verify hospitals and job postings?', 'a' => 'Every hospital undergoes KYC verification and our admin team approves job postings before they are published.'],
+                ['q' => 'Do hospitals get a free CV or contact unlock?', 'a' => 'Yes. Verified hospitals receive one free doctor CV and contact unlock when they join DrJobHub.'],
+                ['q' => 'What subscription plans are available for hospitals?', 'a' => 'Hospitals can choose Pay-Per-Job posting, monthly or yearly subscription plans, recruitment credit packs, and featured hospital listings.'],
+                ['q' => 'Can I search hospital jobs by state, city, and department?', 'a' => 'Yes. Vacancies can be filtered by state, city, speciality or department, qualification, and years of experience.'],
+            ];
+        @endphp
+
+        <div class="mt-4 divide-y divide-slate-200 border-y border-slate-200">
+            @foreach ($faqs as $index => $faq)
+                <div>
+                    <button type="button"
+                            data-faq-toggle="faq-answer-{{ $index }}"
+                            aria-expanded="{{ $index === 0 ? 'true' : 'false' }}"
+                            class="flex w-full items-center justify-between gap-4 py-4 text-left text-[15px] font-medium text-slate-900 hover:text-[#0a4d9c] focus:outline-none">
+                        <span>{{ $faq['q'] }}</span>
+                        <span data-faq-icon class="shrink-0 font-mono text-lg text-slate-400 transition-transform {{ $index === 0 ? 'rotate-45' : '' }}" aria-hidden="true">+</span>
+                    </button>
+                    <div id="faq-answer-{{ $index }}" class="{{ $index === 0 ? '' : 'hidden' }} pb-4 text-sm leading-relaxed text-slate-600">
+                        {{ $faq['a'] }}
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </section>
+
+        <section class="border-t border-slate-200 bg-[#0b1f3a] text-white" aria-labelledby="final-cta-heading">
+        <div class="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+            <div>
+                <h2 id="final-cta-heading" class="text-2xl font-bold tracking-tight">Start hiring or find your next medical role.</h2>
+                <p class="mt-1.5 text-sm text-slate-300">Free profile creation for doctors. First CV unlock free for verified hospitals.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#register-doctor' }}"
+                   class="rounded-md bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500">
+                    Register as Doctor
+                </a>
+                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}"
+                   class="rounded-md border border-slate-400/50 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20">
+                    Register Hospital
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {{-- ======================================================
+         14. SEO DIRECTORY (Location, Qualification & Department)
     ======================================================= --}}
     <section id="browse-directory" class="border-t border-slate-200 bg-slate-50/70" aria-labelledby="directory-heading">
         <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
@@ -842,58 +939,7 @@
         </div>
     </section>
 
-    {{-- ======================================================
-         14. FAQ + CLEAN FINAL CTA
-    ======================================================= --}}
-    <section id="faq" class="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="faq-heading">
-        <h2 id="faq-heading" class="text-xl font-bold tracking-tight text-slate-900">Frequently asked questions</h2>
 
-        @php
-            $faqs = [
-                ['q' => 'How can doctors register and upload their CV on DrJobHub?', 'a' => 'Doctors register using Mobile OTP verification, select their qualification and speciality, submit KYC details, and either build an online CV or upload a PDF CV.'],
-                ['q' => 'How does DrJobHub verify hospitals and job postings?', 'a' => 'Every hospital undergoes KYC verification and our admin team approves job postings before they are published.'],
-                ['q' => 'Do hospitals get a free CV or contact unlock?', 'a' => 'Yes. Verified hospitals receive one free doctor CV and contact unlock when they join DrJobHub.'],
-                ['q' => 'What subscription plans are available for hospitals?', 'a' => 'Hospitals can choose Pay-Per-Job posting, monthly or yearly subscription plans, recruitment credit packs, and featured hospital listings.'],
-                ['q' => 'Can I search hospital jobs by state, city, and department?', 'a' => 'Yes. Vacancies can be filtered by state, city, speciality or department, qualification, and years of experience.'],
-            ];
-        @endphp
-
-        <div class="mt-4 divide-y divide-slate-200 border-y border-slate-200">
-            @foreach ($faqs as $index => $faq)
-                <div>
-                    <button type="button"
-                            data-faq-toggle="faq-answer-{{ $index }}"
-                            aria-expanded="{{ $index === 0 ? 'true' : 'false' }}"
-                            class="flex w-full items-center justify-between gap-4 py-4 text-left text-[15px] font-medium text-slate-900 hover:text-[#0a4d9c] focus:outline-none">
-                        <span>{{ $faq['q'] }}</span>
-                        <span data-faq-icon class="shrink-0 font-mono text-lg text-slate-400 transition-transform {{ $index === 0 ? 'rotate-45' : '' }}" aria-hidden="true">+</span>
-                    </button>
-                    <div id="faq-answer-{{ $index }}" class="{{ $index === 0 ? '' : 'hidden' }} pb-4 text-sm leading-relaxed text-slate-600">
-                        {{ $faq['a'] }}
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </section>
-
-    <section class="border-t border-slate-200 bg-[#0b1f3a] text-white" aria-labelledby="final-cta-heading">
-        <div class="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:px-8">
-            <div>
-                <h2 id="final-cta-heading" class="text-2xl font-bold tracking-tight">Start hiring or find your next medical role.</h2>
-                <p class="mt-1.5 text-sm text-slate-300">Free profile creation for doctors. First CV unlock free for verified hospitals.</p>
-            </div>
-            <div class="flex flex-wrap gap-3">
-                <a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#register-doctor' }}"
-                   class="rounded-md bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500">
-                    Register as Doctor
-                </a>
-                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}"
-                   class="rounded-md border border-slate-400/50 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20">
-                    Register Hospital
-                </a>
-            </div>
-        </div>
-    </section>
 @endsection
 
 @push('scripts')

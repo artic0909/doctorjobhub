@@ -21,14 +21,14 @@
     <meta property="og:url" content="@yield('canonical', url()->current())">
     <meta property="og:title" content="@yield('og_title', 'DrJobHub – Connecting Doctors with Hospitals')">
     <meta property="og:description" content="@yield('og_description', 'Discover verified medical career opportunities or hire qualified doctors faster on DrJobHub — India\'s dedicated healthcare recruitment platform.')">
-    <meta property="og:image" content="@yield('og_image', asset('images/hero-doctor.jpg'))">
+    <meta property="og:image" content="@yield('og_image', asset('images/hero-bg.jpg'))">
     <meta property="og:image:alt" content="DrJobHub – Healthcare Recruitment Platform connecting doctors with hospitals">
 
     {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('og_title', 'DrJobHub – Connecting Doctors with Hospitals')">
     <meta name="twitter:description" content="@yield('og_description', 'Discover verified medical career opportunities or hire qualified doctors faster on DrJobHub.')">
-    <meta name="twitter:image" content="@yield('og_image', asset('images/hero-doctor.jpg'))">
+    <meta name="twitter:image" content="@yield('og_image', asset('images/hero-bg.jpg'))">
 
     {{-- Favicon --}}
     <link rel="icon" href="{{ asset('logo.png') }}" type="image/png">
