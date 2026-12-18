@@ -335,10 +335,19 @@
     <section class="reveal-section mx-auto mt-8 max-w-[1280px] px-4 sm:px-6 lg:px-8" aria-label="Doctor services, popular specialities, and hospital services">
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {{-- FOR DOCTORS --}}
-            <article id="for-doctors" class="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#d7e5f5] bg-gradient-to-b from-white to-[#eef6fd] p-6 shadow-[0_10px_28px_rgba(15,45,89,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(11,94,215,0.12)] lg:col-span-3">
+            <article id="for-doctors" class="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#d7e5f5] bg-gradient-to-b from-white to-[#eef6fd] p-5 shadow-[0_10px_28px_rgba(15,45,89,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(11,94,215,0.12)] lg:col-span-3">
                 <div>
-                    <h2 class="text-[21px] font-extrabold text-[#0f2d59]">For Doctors</h2>
-                    <ul class="mt-4 space-y-2.5 text-[14px] font-semibold text-[#2c4465]">
+                    <div class="flex items-center gap-3.5">
+                        <img src="{{ asset('images/card-doctor.jpg') }}"
+                             alt="Smiling Indian male doctor"
+                             class="h-14 w-14 shrink-0 rounded-xl object-cover object-top shadow-sm ring-2 ring-white"
+                             width="56" height="56" loading="lazy">
+                        <div>
+                            <h2 class="text-[19px] font-extrabold leading-tight text-[#0f2d59]">For Doctors</h2>
+                            <p class="text-xs font-medium text-[#526a8a]">Career growth &amp; alerts</p>
+                        </div>
+                    </div>
+                    <ul class="mt-4 space-y-2.5 text-[13.5px] font-semibold text-[#2c4465]">
                         <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e4f6ee] text-[#0e8a4e]">&#10003;</span>Create your CV</li>
                         <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e4f6ee] text-[#0e8a4e]">&#10003;</span>Explore top hospitals</li>
                         <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e4f6ee] text-[#0e8a4e]">&#10003;</span>Get job alerts</li>
@@ -346,15 +355,9 @@
                     </ul>
                 </div>
 
-                <div class="mt-6 flex items-end justify-between gap-2">
-                    <a href="#latest-vacancies" class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:scale-105">
-                        Explore Jobs <span aria-hidden="true">&rarr;</span>
-                    </a>
-                    <img src="{{ asset('images/card-doctor.jpg') }}"
-                         alt="Smiling Indian male doctor"
-                         class="h-24 w-24 rounded-2xl object-cover object-top shadow-md ring-2 ring-white"
-                         width="96" height="96" loading="lazy">
-                </div>
+                <a href="#latest-vacancies" class="mt-5 inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:scale-[1.02]">
+                    Explore Jobs <span aria-hidden="true">&rarr;</span>
+                </a>
             </article>
 
             {{-- POPULAR SPECIALITIES (3D Glossy Icons) --}}
@@ -417,10 +420,19 @@
             </article>
 
             {{-- FOR HOSPITALS --}}
-            <article id="for-hospitals" class="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#d7e5f5] bg-gradient-to-b from-white to-[#eef6fd] p-6 shadow-[0_10px_28px_rgba(15,45,89,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(11,94,215,0.12)] lg:col-span-3">
+            <article id="for-hospitals" class="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#d7e5f5] bg-gradient-to-b from-white to-[#eef6fd] p-5 shadow-[0_10px_28px_rgba(15,45,89,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(11,94,215,0.12)] lg:col-span-3">
                 <div>
-                    <h2 class="text-[21px] font-extrabold text-[#0f2d59]">For Hospitals</h2>
-                    <ul class="mt-4 space-y-2.5 text-[14px] font-semibold text-[#2c4465]">
+                    <div class="flex items-center gap-3.5">
+                        <img src="{{ asset('images/card-hospital.jpg') }}"
+                             alt="Modern multi-speciality hospital exterior"
+                             class="h-14 w-14 shrink-0 rounded-xl object-cover shadow-sm ring-2 ring-white"
+                             width="56" height="56" loading="lazy">
+                        <div>
+                            <h2 class="text-[19px] font-extrabold leading-tight text-[#0f2d59]">For Hospitals</h2>
+                            <p class="text-xs font-medium text-[#526a8a]">Fast, verified hiring</p>
+                        </div>
+                    </div>
+                    <ul class="mt-4 space-y-2.5 text-[13.5px] font-semibold text-[#2c4465]">
                         <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e4f6ee] text-[#0e8a4e]">&#10003;</span>Create your profile</li>
                         <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e4f6ee] text-[#0e8a4e]">&#10003;</span>Post vacancies</li>
                         <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e4f6ee] text-[#0e8a4e]">&#10003;</span>Search doctors</li>
@@ -428,15 +440,9 @@
                     </ul>
                 </div>
 
-                <div class="mt-6 flex items-end justify-between gap-2">
-                    <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#hospital-ads' }}" class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:scale-105">
-                        Post a Vacancy <span aria-hidden="true">&rarr;</span>
-                    </a>
-                    <img src="{{ asset('images/card-hospital.jpg') }}"
-                         alt="Modern multi-speciality hospital exterior"
-                         class="h-24 w-24 rounded-2xl object-cover shadow-md ring-2 ring-white"
-                         width="96" height="96" loading="lazy">
-                </div>
+                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#hospital-ads' }}" class="mt-5 inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:scale-[1.02]">
+                    Post a Vacancy <span aria-hidden="true">&rarr;</span>
+                </a>
             </article>
         </div>
     </section>
@@ -512,7 +518,7 @@
                     ];
                 @endphp
 
-                <div class="mt-4 space-y-3">
+                <div class="mt-4 space-y-2.5">
                     @foreach ($vacancies as $job)
                         <div class="flex flex-col gap-3 rounded-xl border border-[#e3edf7] bg-[#f8fbff] p-3.5 transition-all hover:border-[#0b5ed7]/40 hover:bg-white hover:shadow-sm sm:flex-row sm:items-center sm:justify-between">
                             <div class="min-w-0">
@@ -525,63 +531,66 @@
                                 </p>
                             </div>
                             <a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#register-doctor' }}"
-                               class="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#0e8a4e] to-[#0a6e3d] px-4 py-1.5 text-xs font-bold text-white shadow-sm transition hover:scale-105">
+                               class="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-gradient-to-r from-[#0e8a4e] to-[#0a6e3d] px-4 py-1.5 text-xs font-bold text-white shadow-sm transition hover:scale-105">
                                 Apply Now
                             </a>
                         </div>
                     @endforeach
                 </div>
-
-                <div class="mt-4 flex justify-end">
-                    <a href="{{ Route::has('jobs.index') ? route('jobs.index') : url('/jobs') }}" class="inline-flex items-center gap-1 rounded-full border border-[#0b5ed7] px-4 py-1.5 text-xs font-bold text-[#0b5ed7] transition hover:bg-[#0b5ed7] hover:text-white">
-                        View All Jobs &rarr;
-                    </a>
-                </div>
             </article>
 
             {{-- HOW DRJOBHUB WORKS --}}
-            <article id="how-it-works" class="rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-[0_10px_28px_rgba(15,45,89,0.06)] lg:col-span-4">
-                <h2 class="flex items-center gap-2 text-[20px] font-extrabold text-[#0f2d59]">
-                    <span class="icon-3d-badge flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#34d399] to-[#0e8a4e] text-white" aria-hidden="true">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    </span>
-                    How DrJobHub Works?
-                </h2>
+            <article id="how-it-works" class="flex flex-col justify-between rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-[0_10px_28px_rgba(15,45,89,0.06)] lg:col-span-4">
+                <div>
+                    <h2 class="flex items-center gap-2 text-[20px] font-extrabold text-[#0f2d59]">
+                        <span class="icon-3d-badge flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#34d399] to-[#0e8a4e] text-white" aria-hidden="true">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </span>
+                        How DrJobHub Works?
+                    </h2>
+                    <p class="mt-1.5 text-xs text-[#526a8a]">Simple 3-step onboarding for doctors and hospitals.</p>
 
-                <div class="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    <div class="rounded-xl border border-[#e3edf7] bg-[#f8fbff] p-3.5">
-                        <div class="flex items-center gap-2">
-                            <img src="{{ asset('images/card-doctor.jpg') }}" alt="" class="h-8 w-8 rounded-full object-cover object-top" width="32" height="32" loading="lazy">
-                            <h3 class="text-[13.5px] font-extrabold text-[#0f2d59]">For Doctors</h3>
+                    <div class="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                        <div class="rounded-xl border border-[#e3edf7] bg-[#f8fbff] p-4">
+                            <div class="flex items-center gap-2">
+                                <img src="{{ asset('images/card-doctor.jpg') }}" alt="" class="h-8 w-8 rounded-full object-cover object-top" width="32" height="32" loading="lazy">
+                                <h3 class="text-[13.5px] font-extrabold text-[#0f2d59]">For Doctors</h3>
+                            </div>
+                            <ol class="mt-3 space-y-2.5 text-[12px] font-semibold text-[#3b5577]">
+                                <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0b5ed7] text-[10px] font-bold text-white">1</span>Create Profile</li>
+                                <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0b5ed7] text-[10px] font-bold text-white">2</span>Upload PDF CV</li>
+                                <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0e8a4e] text-[10px] font-bold text-white">3</span>Apply for Jobs</li>
+                            </ol>
                         </div>
-                        <ol class="mt-3 space-y-2 text-[12px] font-semibold text-[#3b5577]">
-                            <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0b5ed7] text-[10px] font-bold text-white">1</span>Create Profile</li>
-                            <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0b5ed7] text-[10px] font-bold text-white">2</span>Upload PDF CV</li>
-                            <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0e8a4e] text-[10px] font-bold text-white">3</span>Apply for Jobs</li>
-                        </ol>
-                    </div>
 
-                    <div class="rounded-xl border border-[#e3edf7] bg-[#f8fbff] p-3.5">
-                        <div class="flex items-center gap-2">
-                            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#e6f1fc] text-[#0b5ed7]" aria-hidden="true">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg>
-                            </span>
-                            <h3 class="text-[13.5px] font-extrabold text-[#0f2d59]">For Hospitals</h3>
+                        <div class="rounded-xl border border-[#e3edf7] bg-[#f8fbff] p-4">
+                            <div class="flex items-center gap-2">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#e6f1fc] text-[#0b5ed7]" aria-hidden="true">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg>
+                                </span>
+                                <h3 class="text-[13.5px] font-extrabold text-[#0f2d59]">For Hospitals</h3>
+                            </div>
+                            <ol class="mt-3 space-y-2.5 text-[12px] font-semibold text-[#3b5577]">
+                                <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0b5ed7] text-[10px] font-bold text-white">1</span>Register &amp; KYC</li>
+                                <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0b5ed7] text-[10px] font-bold text-white">2</span>Post Vacancy</li>
+                                <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0e8a4e] text-[10px] font-bold text-white">3</span>Hire the Best</li>
+                            </ol>
                         </div>
-                        <ol class="mt-3 space-y-2 text-[12px] font-semibold text-[#3b5577]">
-                            <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0b5ed7] text-[10px] font-bold text-white">1</span>Register &amp; KYC</li>
-                            <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0b5ed7] text-[10px] font-bold text-white">2</span>Post Vacancy</li>
-                            <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0e8a4e] text-[10px] font-bold text-white">3</span>Hire the Best</li>
-                        </ol>
                     </div>
+                </div>
+
+                <div class="mt-5 flex items-center justify-between rounded-xl border border-[#e3edf7] bg-[#f4f8fd] px-4 py-3 text-xs">
+                    <span class="font-semibold text-[#3b5577]">Mobile OTP &amp; instant alerts enabled</span>
+                    <a href="{{ Route::has('register') ? route('register') : '#register-doctor' }}" class="font-bold text-[#0b5ed7] whitespace-nowrap hover:underline">Get Started &rarr;</a>
                 </div>
             </article>
 
-            {{-- WHY CHOOSE DRJOBHUB (With 3D Shield Badge) --}}
+            {{-- WHY CHOOSE DRJOBHUB (Balanced Card with 3D Shield Callout) --}}
             <article id="why-choose" class="flex flex-col justify-between rounded-2xl border border-[#d7e5f5] bg-gradient-to-br from-white to-[#eef6fd] p-6 shadow-[0_10px_28px_rgba(15,45,89,0.06)] lg:col-span-3">
                 <div>
                     <h2 class="text-[20px] font-extrabold text-[#0f2d59]">Why Choose DrJobHub?</h2>
-                    <ul class="mt-4 space-y-2.5 text-[13.5px] font-semibold text-[#2c4465]">
+                    <p class="mt-1.5 text-xs text-[#526a8a]">Built for safety, speed, and verified hiring.</p>
+                    <ul class="mt-4 space-y-3 text-[13.5px] font-semibold text-[#2c4465]">
                         <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e4f6ee] text-[#0e8a4e]">&#10003;</span>Trusted &amp; Verified Profiles</li>
                         <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e4f6ee] text-[#0e8a4e]">&#10003;</span>Simple &amp; Fast Recruitment</li>
                         <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e4f6ee] text-[#0e8a4e]">&#10003;</span>Secure &amp; Transparent Process</li>
@@ -589,9 +598,13 @@
                     </ul>
                 </div>
 
-                <div class="mt-5 flex justify-end" aria-hidden="true">
-                    <span class="icon-3d-badge flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0b5ed7] via-[#0d7490] to-[#0e8a4e] text-white">
-                        <svg class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <div class="mt-5 flex items-center justify-between gap-3 rounded-xl border border-[#d7e5f5] bg-white p-3.5 shadow-xs">
+                    <div>
+                        <p class="text-xs font-extrabold text-[#0f2d59]">100% KYC Checked</p>
+                        <p class="text-[11px] text-[#526a8a]">Admin-approved listings</p>
+                    </div>
+                    <span class="icon-3d-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0b5ed7] via-[#0d7490] to-[#0e8a4e] text-white" aria-hidden="true">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                         </svg>
                     </span>
