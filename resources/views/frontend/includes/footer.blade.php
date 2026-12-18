@@ -25,12 +25,11 @@
             <nav aria-label="For Doctors links">
                 <h2 class="text-xs font-semibold uppercase tracking-wider text-white">For Doctors</h2>
                 <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
-                    <li><a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#register-doctor' }}" class="hover:text-white transition-colors">Doctor Registration</a></li>
-                    <li><a href="{{ Route::has('login') ? route('login') : '#register-doctor' }}" class="hover:text-white transition-colors">Doctor Login</a></li>
-                    <li><a href="#job-search" class="hover:text-white transition-colors">Find Hospital Jobs</a></li>
-                    <li><a href="#latest-vacancies" class="hover:text-white transition-colors">Latest Vacancies</a></li>
-                    <li><a href="#job-alerts" class="hover:text-white transition-colors">Job Alerts (Email/SMS)</a></li>
-                    <li><a href="#dashboards" class="hover:text-white transition-colors">CV Builder &amp; Upload</a></li>
+                    <li><a href="{{ route('doctor.register') }}" class="hover:text-white transition-colors">Doctor Registration</a></li>
+                    <li><a href="{{ route('doctor.login') }}" class="hover:text-white transition-colors">Doctor Login</a></li>
+                    <li><a href="{{ route('jobs.index') }}" class="hover:text-white transition-colors">Find Hospital Jobs</a></li>
+                    <li><a href="{{ route('jobs.index') }}" class="hover:text-white transition-colors">Latest Vacancies</a></li>
+                    <li><a href="{{ route('portal.forgot-password') }}" class="hover:text-white transition-colors">Forgot Password</a></li>
                 </ul>
             </nav>
 
@@ -38,12 +37,11 @@
             <nav aria-label="For Hospitals links">
                 <h2 class="text-xs font-semibold uppercase tracking-wider text-white">For Hospitals</h2>
                 <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
-                    <li><a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}" class="hover:text-white transition-colors">Hospital Registration</a></li>
-                    <li><a href="{{ Route::has('login') ? route('login') : '#register-hospital' }}" class="hover:text-white transition-colors">Hospital Login</a></li>
-                    <li><a href="#find-doctors" class="hover:text-white transition-colors">Find Doctors</a></li>
-                    <li><a href="#featured-hospitals" class="hover:text-white transition-colors">Hospital Directory</a></li>
-                    <li><a href="#pricing-plans" class="hover:text-white transition-colors">Subscription Plans</a></li>
-                    <li><a href="#featured-hospitals" class="hover:text-white transition-colors">Advertise Hospital</a></li>
+                    <li><a href="{{ route('hospital.register') }}" class="hover:text-white transition-colors">Hospital Registration</a></li>
+                    <li><a href="{{ route('hospital.login') }}" class="hover:text-white transition-colors">Hospital Login</a></li>
+                    <li><a href="{{ route('doctors.index') }}" class="hover:text-white transition-colors">Find Doctors</a></li>
+                    <li><a href="{{ route('hospitals.index') }}" class="hover:text-white transition-colors">Hospital Directory</a></li>
+                    <li><a href="{{ route('plans.index') }}" class="hover:text-white transition-colors">Subscription Plans</a></li>
                 </ul>
             </nav>
 
@@ -64,12 +62,11 @@
             <nav aria-label="Company and Legal links">
                 <h2 class="text-xs font-semibold uppercase tracking-wider text-white">Company &amp; Legal</h2>
                 <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
-                    <li><a href="#verification" class="hover:text-white transition-colors">About Us &amp; Trust</a></li>
-                    <li><a href="#contact-footer" class="hover:text-white transition-colors">Contact Us</a></li>
-                    <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
-                    <li><a href="#pricing-plans" class="hover:text-white transition-colors">Credits &amp; Billing</a></li>
-                    <li><a href="{{ url('/privacy-policy') }}" class="hover:text-white transition-colors">Privacy Policy</a></li>
-                    <li><a href="{{ url('/terms-and-conditions') }}" class="hover:text-white transition-colors">Terms &amp; Conditions</a></li>
+                    <li><a href="{{ route('about') }}" class="hover:text-white transition-colors">About Us</a></li>
+                    <li><a href="{{ route('contact') }}" class="hover:text-white transition-colors">Contact Us</a></li>
+                    <li><a href="{{ route('plans.index') }}" class="hover:text-white transition-colors">Plans &amp; Credits</a></li>
+                    <li><a href="{{ route('privacy') }}" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                    <li><a href="{{ route('terms') }}" class="hover:text-white transition-colors">Terms &amp; Conditions</a></li>
                 </ul>
             </nav>
         </div>

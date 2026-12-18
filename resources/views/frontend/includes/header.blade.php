@@ -36,10 +36,10 @@
                          data-dropdown-menu
                          class="hidden absolute left-0 top-full mt-2 w-60 rounded-xl border border-[#d7e5f5] bg-white p-2 shadow-[0_14px_34px_rgba(15,45,89,0.14)]"
                          role="menu">
-                        <a href="#job-search" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Search Medical Jobs</a>
-                        <a href="#specialities" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Jobs by Speciality</a>
-                        <a href="#latest-vacancies" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Latest Vacancies</a>
-                        <a href="#browse-directory" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Jobs by State &amp; City</a>
+                        <a href="{{ route('jobs.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Find Hospital Jobs</a>
+                        <a href="{{ route('jobs.index', ['speciality' => 'cardiology']) }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Jobs by Speciality</a>
+                        <a href="{{ route('jobs.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Latest Vacancies</a>
+                        <a href="{{ route('hospitals.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Hospital Directory</a>
                     </div>
                 </div>
 
@@ -59,17 +59,17 @@
                          data-dropdown-menu
                          class="hidden absolute left-0 top-full mt-2 w-60 rounded-xl border border-[#d7e5f5] bg-white p-2 shadow-[0_14px_34px_rgba(15,45,89,0.14)]"
                          role="menu">
-                        <a href="#hospital-ads" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Hospital Advertisements</a>
-                        <a href="#find-doctors" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Find Qualified Doctors</a>
-                        <a href="#pricing-plans" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Subscription Plans</a>
-                        <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#0b5ed7] hover:bg-[#eef5fc]" role="menuitem">Post a Vacancy</a>
+                        <a href="{{ route('doctors.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Find Qualified Doctors</a>
+                        <a href="{{ route('hospitals.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Hospital Directory</a>
+                        <a href="{{ route('plans.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#1e3a5f] hover:bg-[#eef5fc] hover:text-[#0b5ed7]" role="menuitem">Subscription Plans</a>
+                        <a href="{{ route('hospital.register') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#0b5ed7] hover:bg-[#eef5fc]" role="menuitem">Post a Vacancy</a>
                     </div>
                 </div>
 
-                <a href="#why-choose" class="rounded-lg px-3 py-2 text-[14.5px] font-semibold text-[#1e3a5f] transition-colors hover:bg-[#eef5fc] hover:text-[#0b5ed7]">
+                <a href="{{ route('about') }}" class="rounded-lg px-3 py-2 text-[14.5px] font-semibold text-[#1e3a5f] transition-colors hover:bg-[#eef5fc] hover:text-[#0b5ed7]">
                     About Us
                 </a>
-                <a href="#contact-footer" class="rounded-lg px-3 py-2 text-[14.5px] font-semibold text-[#1e3a5f] transition-colors hover:bg-[#eef5fc] hover:text-[#0b5ed7]">
+                <a href="{{ route('contact') }}" class="rounded-lg px-3 py-2 text-[14.5px] font-semibold text-[#1e3a5f] transition-colors hover:bg-[#eef5fc] hover:text-[#0b5ed7]">
                     Contact Us
                 </a>
             </nav>
@@ -81,7 +81,7 @@
                         Dashboard
                     </a>
                 @else
-                    <a href="{{ Route::has('login') ? route('login') : '#register' }}"
+                    <a href="{{ route('doctor.login') }}"
                        class="inline-flex items-center justify-center rounded-lg border-[1.5px] border-[#0b5ed7] bg-white px-5 py-2 text-sm font-semibold text-[#0b5ed7] transition-all hover:bg-[#eef5fc]">
                         Login
                     </a>
@@ -101,13 +101,13 @@
                              data-dropdown-menu
                              class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl border border-[#d7e5f5] bg-white p-2 shadow-[0_14px_34px_rgba(15,45,89,0.14)]"
                              role="menu">
-                            <a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#register-doctor' }}"
+                            <a href="{{ route('doctor.register') }}"
                                class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#0f2d59] hover:bg-[#e9f7ef] hover:text-[#0e8a4e]"
                                role="menuitem">
                                 Register as Doctor
                                 <span class="block text-xs font-normal text-[#526a8a]">Free profile &amp; PDF CV</span>
                             </a>
-                            <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}"
+                            <a href="{{ route('hospital.register') }}"
                                class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#0f2d59] hover:bg-[#eef5fc] hover:text-[#0b5ed7]"
                                role="menuitem">
                                 Register Hospital
@@ -139,21 +139,21 @@
     <div id="mobile-menu" class="hidden lg:hidden border-t border-[#d9e7f5] bg-white px-4 pb-5 pt-3 shadow-lg">
         <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
             <a href="{{ route('home') }}" class="rounded-lg bg-[#eef5fc] px-3.5 py-2.5 text-sm font-semibold text-[#0b5ed7]">Home</a>
-            <a href="#job-search" class="rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#eef5fc]">Find Jobs</a>
-            <a href="#specialities" class="rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#eef5fc]">Popular Specialities</a>
-            <a href="#hospital-ads" class="rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#eef5fc]">Hospital Ads</a>
-            <a href="#find-doctors" class="rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#eef5fc]">Find Doctors</a>
-            <a href="#pricing-plans" class="rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#eef5fc]">Pricing Plans</a>
-            <a href="#contact-footer" class="rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#eef5fc]">Contact Us</a>
+            <a href="{{ route('jobs.index') }}" class="rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#eef5fc]">Find Jobs</a>
+            <a href="{{ route('doctors.index') }}" class="rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#eef5fc]">Find Doctors</a>
+            <a href="{{ route('hospitals.index') }}" class="rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#eef5fc]">Hospital Directory</a>
+            <a href="{{ route('plans.index') }}" class="rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#eef5fc]">Subscription Plans</a>
+            <a href="{{ route('about') }}" class="rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#eef5fc]">About Us</a>
+            <a href="{{ route('contact') }}" class="rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#eef5fc]">Contact Us</a>
         </nav>
 
         <div class="mt-4 grid grid-cols-1 gap-2.5 border-t border-[#e6eff8] pt-4 sm:hidden">
             @auth
                 <a href="{{ route('dashboard') }}" class="inline-flex justify-center rounded-lg bg-[#0b5ed7] px-5 py-2.5 text-sm font-semibold text-white">Dashboard</a>
             @else
-                <a href="{{ Route::has('login') ? route('login') : '#register' }}" class="inline-flex justify-center rounded-lg border border-[#0b5ed7] px-5 py-2.5 text-sm font-semibold text-[#0b5ed7]">Login</a>
-                <a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#register-doctor' }}" class="inline-flex justify-center rounded-lg bg-[#0e8a4e] px-5 py-2.5 text-sm font-semibold text-white">Register as Doctor</a>
-                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}" class="inline-flex justify-center rounded-lg bg-[#0b5ed7] px-5 py-2.5 text-sm font-semibold text-white">Register Hospital</a>
+                <a href="{{ route('doctor.login') }}" class="inline-flex justify-center rounded-lg border border-[#0b5ed7] px-5 py-2.5 text-sm font-semibold text-[#0b5ed7]">Login</a>
+                <a href="{{ route('doctor.register') }}" class="inline-flex justify-center rounded-lg bg-[#0e8a4e] px-5 py-2.5 text-sm font-semibold text-white">Register as Doctor</a>
+                <a href="{{ route('hospital.register') }}" class="inline-flex justify-center rounded-lg bg-[#0b5ed7] px-5 py-2.5 text-sm font-semibold text-white">Register Hospital</a>
             @endauth
         </div>
     </div>

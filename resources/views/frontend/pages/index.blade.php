@@ -157,7 +157,7 @@
                         <div class="min-w-0 flex-1">
                             <h2 class="text-[16px] font-extrabold text-[#0f2d59]">I am a Doctor</h2>
                             <p class="mt-0.5 text-[12px] leading-snug text-[#4d6687]">Find medical jobs matching your qualification.</p>
-                            <a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#latest-vacancies' }}"
+                            <a href="{{ route('doctor.register') }}"
                                class="mt-2.5 inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#0e8a4e] to-[#0a6e3d] px-4 py-2 text-[12px] font-bold text-white shadow-sm transition-all hover:shadow-md">
                                 Register as Doctor <span aria-hidden="true">&rarr;</span>
                             </a>
@@ -188,7 +188,7 @@
                         <div class="min-w-0 flex-1">
                             <h2 class="text-[16px] font-extrabold text-[#0f2d59]">I represent a Hospital</h2>
                             <p class="mt-0.5 text-[12px] leading-snug text-[#4d6687]">Post vacancies and connect with qualified doctors.</p>
-                            <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#hospital-ads' }}"
+                            <a href="{{ route('hospital.register') }}"
                                class="mt-2.5 inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-4 py-2 text-[12px] font-bold text-white shadow-sm transition-all hover:shadow-md">
                                 Register Hospital <span aria-hidden="true">&rarr;</span>
                             </a>
@@ -204,7 +204,7 @@
     ======================================================= --}}
     <section id="job-search" class="relative z-20 -mt-10 px-4 sm:px-6 lg:px-8" aria-label="Search medical jobs">
         <div class="mx-auto max-w-[1200px] rounded-2xl border border-[#cde0f5] bg-white p-4 shadow-[0_16px_42px_rgba(15,45,89,0.12)] sm:p-5">
-            <form action="{{ route('home') }}#latest-vacancies" method="GET" role="search" aria-label="Search medical jobs">
+            <form action="{{ route('jobs.index') }}" method="GET" role="search" aria-label="Search medical jobs">
                 <div class="mb-3.5 flex items-center gap-2">
                     <svg class="h-5 w-5 text-[#0b5ed7]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"/>
@@ -378,7 +378,7 @@
                     </ul>
                 </div>
 
-                <a href="#latest-vacancies" class="mt-5 inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:scale-[1.02]">
+                <a href="{{ route('jobs.index') }}" class="mt-5 inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:scale-[1.02]">
                     Explore Jobs <span aria-hidden="true">&rarr;</span>
                 </a>
             </article>
@@ -463,7 +463,7 @@
                     </ul>
                 </div>
 
-                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#hospital-ads' }}" class="mt-5 inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:scale-[1.02]">
+                <a href="{{ route('hospital.register') }}" class="mt-5 inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:scale-[1.02]">
                     Post a Vacancy <span aria-hidden="true">&rarr;</span>
                 </a>
             </article>
@@ -649,7 +649,7 @@
                     <h2 id="find-doctors-heading" class="mt-2.5 text-2xl font-extrabold sm:text-[26px]">Find Qualified Doctors Directly</h2>
                     <p class="mt-1 text-sm text-sky-100/90">Filter KYC-verified doctor CVs by speciality, location, and availability. Unlock your first candidate contact free.</p>
                 </div>
-                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}"
+                <a href="{{ route('hospital.register') }}"
                    class="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0e8a4e] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:scale-105 hover:bg-[#0a6e3d]">
                     Claim 1 Free CV Unlock &rarr;
                 </a>
