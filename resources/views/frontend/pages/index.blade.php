@@ -120,8 +120,8 @@
              class="pointer-events-none absolute inset-0 h-full w-full object-cover object-top sm:object-[80%_top] lg:object-right-top"
              width="1600" height="900" fetchpriority="high">
 
-        {{-- Scrim only on mobile/tablet so desktop shows full bright hospital & doctor unobstructed --}}
-        <div class="pointer-events-none absolute inset-0 bg-white/80 sm:bg-gradient-to-r sm:from-white/90 sm:via-white/55 sm:to-transparent lg:bg-none" aria-hidden="true"></div>
+        {{-- Light contrast scrim ONLY on mobile/tablet; completely hidden on desktop (lg:hidden) so hero image is 100% vivid --}}
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/85 via-white/50 to-transparent lg:hidden" aria-hidden="true"></div>
 
         {{-- Floating Handwritten Accent (Top Right like mockup) --}}
         <div class="pointer-events-none absolute right-6 top-6 hidden select-none xl:right-12 xl:top-9 lg:block animate-float-slow" aria-hidden="true">
@@ -662,137 +662,7 @@
         </div>
     </section>
 
-    {{-- ======================================================
-         8. SUBSCRIPTION PLANS (PDF Section E)
-    ======================================================= --}}
-    <section id="pricing-plans" class="reveal-section mx-auto mt-10 max-w-[1280px] px-4 sm:px-6 lg:px-8" aria-labelledby="pricing-heading">
-        <div class="text-center max-w-2xl mx-auto">
-            <h2 id="pricing-heading" class="text-2xl font-extrabold text-[#0f2d59] sm:text-[28px]">Hospital Recruitment Plans</h2>
-            <p class="mt-1.5 text-sm text-[#4e6787]">Pay-per-job posting, monthly or yearly subscriptions, and recruitment credit packs.</p>
-        </div>
 
-        <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-            <article class="flex flex-col justify-between rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                <div>
-                    <h3 class="text-lg font-extrabold text-[#0f2d59]">Pay-Per-Job</h3>
-                    <p class="mt-1 text-xs text-[#526a8a]">For clinics &amp; occasional hiring</p>
-                    <ul class="mt-5 space-y-2.5 text-sm text-[#2c4465]">
-                        <li>&#10003; Single verified job post</li>
-                        <li>&#10003; 1 free doctor CV / contact unlock</li>
-                        <li>&#10003; Online payment gateway</li>
-                    </ul>
-                </div>
-                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}" class="mt-6 inline-flex w-full justify-center rounded-full border-[1.5px] border-[#0b5ed7] px-5 py-2.5 text-sm font-bold text-[#0b5ed7] transition hover:bg-[#eef5fc]">Get Started</a>
-            </article>
-
-            <article class="flex flex-col justify-between rounded-2xl border-2 border-[#0b5ed7] bg-white p-6 shadow-[0_14px_34px_rgba(11,94,215,0.14)] transition-all duration-300 hover:-translate-y-1">
-                <div>
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-lg font-extrabold text-[#0f2d59]">Monthly Plan</h3>
-                        <span class="rounded-full bg-[#e8f3fd] px-2.5 py-0.5 text-[11px] font-bold text-[#0b5ed7]">Popular</span>
-                    </div>
-                    <p class="mt-1 text-xs text-[#526a8a]">For active multi-speciality hospitals</p>
-                    <ul class="mt-5 space-y-2.5 text-sm text-[#2c4465]">
-                        <li>&#10003; Multiple active vacancies</li>
-                        <li>&#10003; Monthly recruitment credits</li>
-                        <li>&#10003; Shortlist &amp; contact candidates</li>
-                        <li>&#10003; Hospital directory spotlight</li>
-                    </ul>
-                </div>
-                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}" class="mt-6 inline-flex w-full justify-center rounded-full bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:scale-[1.02]">Start Monthly Plan</a>
-            </article>
-
-            <article class="flex flex-col justify-between rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                <div>
-                    <h3 class="text-lg font-extrabold text-[#0f2d59]">Yearly Plan</h3>
-                    <p class="mt-1 text-xs text-[#526a8a]">For hospital groups &amp; chains</p>
-                    <ul class="mt-5 space-y-2.5 text-sm text-[#2c4465]">
-                        <li>&#10003; Bulk job posting &amp; credits</li>
-                        <li>&#10003; Featured hospital advertisement</li>
-                        <li>&#10003; Easy renewal management</li>
-                        <li>&#10003; Priority support</li>
-                    </ul>
-                </div>
-                <a href="#contact-footer" class="mt-6 inline-flex w-full justify-center rounded-full border-[1.5px] border-[#0e8a4e] px-5 py-2.5 text-sm font-bold text-[#0e8a4e] transition hover:bg-[#e8f7ef]">Contact Sales</a>
-            </article>
-        </div>
-    </section>
-
-    {{-- ======================================================
-         9. SEO DIRECTORY (Jobs by State, City, Department, Qualification)
-    ======================================================= --}}
-    <section id="browse-directory" class="reveal-section mx-auto mt-10 max-w-[1280px] px-4 sm:px-6 lg:px-8" aria-labelledby="directory-heading">
-        <div class="rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-sm sm:p-8">
-            <h2 id="directory-heading" class="text-xl font-extrabold text-[#0f2d59]">Browse Hospital Jobs by Location &amp; Department</h2>
-            <div class="mt-5 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                <div>
-                    <h3 class="border-b border-[#e5effa] pb-2 text-xs font-bold uppercase tracking-wider text-[#0b5ed7]">Top Cities</h3>
-                    <ul class="mt-3 space-y-1.5 text-sm text-[#2c4465]">
-                        @foreach (['Mumbai', 'Delhi NCR', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Pune', 'Ahmedabad'] as $city)
-                            <li><a href="{{ route('home', ['location' => \Illuminate\Support\Str::slug($city)]) }}#latest-vacancies" class="hover:text-[#0b5ed7] hover:underline">{{ $city }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="border-b border-[#e5effa] pb-2 text-xs font-bold uppercase tracking-wider text-[#0e8a4e]">Top States</h3>
-                    <ul class="mt-3 space-y-1.5 text-sm text-[#2c4465]">
-                        @foreach (['Maharashtra', 'Karnataka', 'Tamil Nadu', 'West Bengal', 'Gujarat', 'Telangana', 'Uttar Pradesh', 'Rajasthan'] as $state)
-                            <li><a href="{{ route('home', ['location' => \Illuminate\Support\Str::slug($state)]) }}#latest-vacancies" class="hover:text-[#0e8a4e] hover:underline">{{ $state }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="border-b border-[#e5effa] pb-2 text-xs font-bold uppercase tracking-wider text-[#0f2d59]">Departments</h3>
-                    <ul class="mt-3 space-y-1.5 text-sm text-[#2c4465]">
-                        @foreach (['Cardiology', 'Paediatrics', 'Radiology', 'Orthopaedics', 'Gynaecology', 'Neurology', 'General Medicine', 'General Surgery'] as $dept)
-                            <li><a href="{{ route('home', ['speciality' => \Illuminate\Support\Str::slug($dept)]) }}#latest-vacancies" class="hover:text-[#0b5ed7] hover:underline">{{ $dept }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="border-b border-[#e5effa] pb-2 text-xs font-bold uppercase tracking-wider text-[#0f2d59]">By Qualification</h3>
-                    <ul class="mt-3 space-y-1.5 text-sm text-[#2c4465]">
-                        @foreach (['MBBS Jobs' => 'mbbs', 'MD Jobs' => 'md', 'MS Jobs' => 'ms', 'DNB Vacancies' => 'dnb', 'DM / MCh' => 'dm'] as $label => $slug)
-                            <li><a href="{{ route('home', ['qualification' => $slug]) }}#latest-vacancies" class="hover:text-[#0b5ed7] hover:underline">{{ $label }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ======================================================
-         10. FAQ ACCORDION (with FAQPage JSON-LD)
-    ======================================================= --}}
-    <section id="faq" class="reveal-section mx-auto mt-10 max-w-[900px] px-4 pb-12 sm:px-6 lg:px-8" aria-labelledby="faq-heading">
-        <h2 id="faq-heading" class="text-center text-2xl font-extrabold text-[#0f2d59]">Frequently Asked Questions</h2>
-
-        @php
-            $faqs = [
-                ['q' => 'How can doctors register and upload their CV on DrJobHub?', 'a' => 'Doctors register using Mobile OTP verification, select their qualification and speciality, submit KYC details, and either build an online CV or upload a PDF CV.'],
-                ['q' => 'How does DrJobHub verify hospitals and job postings?', 'a' => 'Every hospital undergoes KYC verification and our admin team approves job postings before they are published.'],
-                ['q' => 'Do hospitals get a free CV or contact unlock?', 'a' => 'Yes. Verified hospitals receive one free doctor CV and contact unlock when they join DrJobHub.'],
-                ['q' => 'What subscription plans are available for hospitals?', 'a' => 'Hospitals can choose Pay-Per-Job posting, monthly or yearly subscription plans, recruitment credit packs, and featured hospital listings.'],
-            ];
-        @endphp
-
-        <div class="mt-6 space-y-3">
-            @foreach ($faqs as $index => $faq)
-                <div class="overflow-hidden rounded-2xl border border-[#d7e5f5] bg-white shadow-xs">
-                    <button type="button"
-                            data-faq-toggle="faq-answer-{{ $index }}"
-                            aria-expanded="{{ $index === 0 ? 'true' : 'false' }}"
-                            class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-bold text-[#0f2d59] hover:bg-[#f7fbff] focus:outline-none">
-                        <span>{{ $faq['q'] }}</span>
-                        <span data-faq-icon class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#eef5fc] text-[#0b5ed7] transition-transform {{ $index === 0 ? 'rotate-45' : '' }}" aria-hidden="true">+</span>
-                    </button>
-                    <div id="faq-answer-{{ $index }}" class="{{ $index === 0 ? '' : 'hidden' }} border-t border-[#ebf2fa] px-5 py-4 text-sm leading-relaxed text-[#466082]">
-                        {{ $faq['a'] }}
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </section>
 @endsection
 
 @push('scripts')
