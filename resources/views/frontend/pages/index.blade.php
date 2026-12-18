@@ -158,7 +158,7 @@
                             <h2 class="text-[16px] font-extrabold text-[#0f2d59]">I am a Doctor</h2>
                             <p class="mt-0.5 text-[12px] leading-snug text-[#4d6687]">Find medical jobs matching your qualification.</p>
                             <a href="{{ route('doctor.register') }}"
-                               class="mt-2.5 inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#0e8a4e] to-[#0a6e3d] px-4 py-2 text-[12px] font-bold text-white shadow-sm transition-all hover:shadow-md">
+                               class="btn-sheen mt-2.5 inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#0e8a4e] to-[#0a6e3d] px-4 py-2 text-[12px] font-bold text-white shadow-sm transition-all hover:shadow-md">
                                 Register as Doctor <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
@@ -167,7 +167,7 @@
                     {{-- I represent a Hospital --}}
                     <article id="register-hospital" class="group flex items-center gap-3.5 rounded-2xl border border-[#cde0f5] bg-white/95 p-4 shadow-[0_12px_28px_rgba(15,45,89,0.08)] backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#0b5ed7]/50 hover:shadow-[0_18px_36px_rgba(11,94,215,0.16)]">
                         {{-- 3D Hospital Icon --}}
-                        <div class="icon-3d-badge flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#e7f2ff] to-[#cfe5ff]">
+                        <div class="icon-3d-badge animate-float-gentle flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#e7f2ff] to-[#cfe5ff]">
                             <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <defs>
                                     <linearGradient id="hosp3d" x1="10" y1="8" x2="38" y2="42" gradientUnits="userSpaceOnUse">
@@ -189,7 +189,7 @@
                             <h2 class="text-[16px] font-extrabold text-[#0f2d59]">I represent a Hospital</h2>
                             <p class="mt-0.5 text-[12px] leading-snug text-[#4d6687]">Post vacancies and connect with qualified doctors.</p>
                             <a href="{{ route('hospital.register') }}"
-                               class="mt-2.5 inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-4 py-2 text-[12px] font-bold text-white shadow-sm transition-all hover:shadow-md">
+                               class="btn-sheen mt-2.5 inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-4 py-2 text-[12px] font-bold text-white shadow-sm transition-all hover:shadow-md">
                                 Register Hospital <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
@@ -294,7 +294,7 @@
                     {{-- Find Jobs Button --}}
                     <div class="sm:col-span-2 lg:col-span-2">
                         <button type="submit"
-                                class="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 text-sm font-bold text-white shadow-[0_6px_16px_rgba(11,94,215,0.28)] transition-all hover:scale-[1.02] hover:shadow-[0_10px_22px_rgba(11,94,215,0.34)]">
+                                class="btn-sheen inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 text-sm font-bold text-white shadow-[0_6px_16px_rgba(11,94,215,0.28)] transition-all hover:scale-[1.02] hover:shadow-[0_10px_22px_rgba(11,94,215,0.34)]">
                             Find Jobs <span aria-hidden="true">&rarr;</span>
                         </button>
                     </div>
@@ -310,19 +310,19 @@
         <div class="grid grid-cols-1 divide-y divide-[#dce8f5] rounded-2xl border border-[#dce8f5] bg-gradient-to-r from-[#eef6fe] via-white to-[#eef6fe] shadow-sm lg:grid-cols-2 lg:divide-x lg:divide-y-0">
             <div class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-3 sm:p-5">
                 <div class="group flex items-center gap-3">
-                    <span class="icon-3d-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3b82f6] to-[#0b5ed7] text-white">
+                    <span class="icon-3d-badge animate-float-gentle flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3b82f6] to-[#0b5ed7] text-white">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                     </span>
                     <p class="text-[13px] font-bold leading-tight text-[#0f2d59]">Free Profile<br>Creation</p>
                 </div>
                 <div class="group flex items-center gap-3">
-                    <span class="icon-3d-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#38bdf8] to-[#0284c7] text-white">
+                    <span class="icon-3d-badge animate-float-delay-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#38bdf8] to-[#0284c7] text-white">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                     </span>
                     <p class="text-[13px] font-bold leading-tight text-[#0f2d59]">Job Alerts<br>Instant Updates</p>
                 </div>
                 <div class="group flex items-center gap-3">
-                    <span class="icon-3d-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#34d399] to-[#0e8a4e] text-white">
+                    <span class="icon-3d-badge animate-float-delay-2 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#34d399] to-[#0e8a4e] text-white">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
                     </span>
                     <p class="text-[13px] font-bold leading-tight text-[#0f2d59]">Application<br>Tracking</p>
@@ -477,6 +477,10 @@
         <div class="rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-[0_10px_28px_rgba(15,45,89,0.06)]">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
+                    <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0e8a4e] opacity-75"></span>
+                        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#0e8a4e]"></span>
+                    </span>
                     <h2 id="hospital-ads-heading" class="text-[20px] font-extrabold text-[#0f2d59]">Featured Hospital Advertisements</h2>
                     <span class="rounded-full bg-[#eef5fc] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#0b5ed7]">Sponsored</span>
                 </div>
@@ -626,7 +630,7 @@
                         <p class="text-xs font-extrabold text-[#0f2d59]">100% KYC Checked</p>
                         <p class="text-[11px] text-[#526a8a]">Admin-approved listings</p>
                     </div>
-                    <span class="icon-3d-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0b5ed7] via-[#0d7490] to-[#0e8a4e] text-white" aria-hidden="true">
+                    <span class="icon-3d-badge animate-float-gentle flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0b5ed7] via-[#0d7490] to-[#0e8a4e] text-white" aria-hidden="true">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                         </svg>
@@ -650,7 +654,7 @@
                     <p class="mt-1 text-sm text-sky-100/90">Filter KYC-verified doctor CVs by speciality, location, and availability. Unlock your first candidate contact free.</p>
                 </div>
                 <a href="{{ route('hospital.register') }}"
-                   class="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0e8a4e] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:scale-105 hover:bg-[#0a6e3d]">
+                   class="btn-sheen inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0e8a4e] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:scale-105 hover:bg-[#0a6e3d]">
                     Claim 1 Free CV Unlock &rarr;
                 </a>
             </div>
