@@ -46,7 +46,7 @@
     @stack('structured_data')
     @stack('styles')
 </head>
-<body class="bg-[#f4f8fd] text-[#0f2d59] font-sans antialiased selection:bg-[#0b5ed7]/15 selection:text-[#0b5ed7]">
+<body class="overflow-x-hidden bg-[#f4f8fd] text-[#0f2d59] font-sans antialiased selection:bg-[#0b5ed7]/15 selection:text-[#0b5ed7]">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#0b5ed7] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">
         Skip to main content
     </a>

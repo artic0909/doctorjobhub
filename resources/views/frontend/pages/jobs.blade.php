@@ -5,13 +5,13 @@
 
 @section('content')
     {{-- Page Header --}}
-    <section class="border-b border-[#d7e5f5] bg-gradient-to-r from-[#eaf3fc] via-[#f5f9ff] to-[#eef6fd] py-10">
+    <section class="border-b border-[#d7e5f5] bg-gradient-to-r from-[#eaf3fc] via-[#f5f9ff] to-[#eef6fd] py-8 sm:py-10">
         <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#0e8a4e]">Find Hospital Jobs Directory</p>
-            <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-[#0f2d59] sm:text-4xl">
+            <p class="hero-animate text-xs font-bold uppercase tracking-wider text-[#0e8a4e]">Find Hospital Jobs Directory</p>
+            <h1 class="hero-animate-delay-1 mt-2 text-2xl font-extrabold tracking-tight text-[#0f2d59] sm:text-4xl">
                 Medical &amp; Hospital Vacancies
             </h1>
-            <p class="mt-2 max-w-2xl text-sm text-[#4a6385] sm:text-base">
+            <p class="hero-animate-delay-2 mt-2 max-w-2xl text-sm text-[#4a6385] sm:text-base">
                 Search KYC-verified hospital openings by department, state, city, qualification, and years of experience.
             </p>
         </div>
@@ -22,7 +22,7 @@
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {{-- Advanced Filters Sidebar --}}
             <aside class="lg:col-span-4 xl:col-span-3">
-                <form action="{{ route('jobs.index') }}" method="GET" class="sticky top-24 rounded-2xl border border-[#d7e5f5] bg-white p-5 shadow-[0_8px_24px_rgba(15,45,89,0.06)]">
+                <form action="{{ route('jobs.index') }}" method="GET" class="reveal-section rounded-2xl border border-[#d7e5f5] bg-white p-5 shadow-[0_8px_24px_rgba(15,45,89,0.06)] lg:sticky lg:top-24">
                     <div class="flex items-center justify-between border-b border-[#e6eff8] pb-3">
                         <h2 class="text-base font-extrabold text-[#0f2d59]">Advanced Filters</h2>
                         <a href="{{ route('jobs.index') }}" class="text-xs font-semibold text-[#0b5ed7] hover:underline">Reset</a>
@@ -113,7 +113,7 @@
 
                 <div class="space-y-4">
                     @foreach ($allJobs as $job)
-                        <article class="flex flex-col justify-between gap-4 rounded-2xl border border-[#d7e5f5] bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#0b5ed7]/40 hover:shadow-md sm:flex-row sm:items-center">
+                        <article class="reveal-section flex flex-col justify-between gap-4 rounded-2xl border border-[#d7e5f5] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#0b5ed7]/40 hover:shadow-[0_14px_30px_rgba(11,94,215,0.1)] sm:flex-row sm:items-center">
                             <div class="min-w-0 flex-1">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <h3 class="text-lg font-extrabold text-[#0f2d59]">{{ $job['title'] }}</h3>

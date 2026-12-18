@@ -5,7 +5,7 @@
 
 @section('content')
     <section class="mx-auto max-w-[680px] px-4 py-12 sm:px-6">
-        <div class="rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-[0_12px_32px_rgba(15,45,89,0.08)] sm:p-8">
+        <div class="hero-animate rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-[0_12px_32px_rgba(15,45,89,0.08)] sm:p-8">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="rounded-md bg-[#e8f7ef] px-2.5 py-1 text-xs font-bold text-[#0e8a4e]">Doctor Registration (Free)</span>
                 <a href="{{ route('hospital.register') }}" class="text-xs font-semibold text-[#0b5ed7] hover:underline">Represent a Hospital? &rarr;</a>

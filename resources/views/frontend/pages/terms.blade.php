@@ -5,7 +5,7 @@
 
 @section('content')
     <section class="mx-auto max-w-[900px] px-4 py-12 sm:px-6 lg:px-8">
-        <div class="rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-xs sm:p-10">
+        <div class="hero-animate rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-xs sm:p-10">
             <p class="text-xs font-bold uppercase tracking-wider text-[#0b5ed7]">Legal Documentation</p>
             <h1 class="mt-2 text-3xl font-extrabold text-[#0f2d59]">Terms &amp; Conditions</h1>
             <p class="mt-2 text-xs text-[#647b99]">Last updated: {{ date('F Y') }}</p>

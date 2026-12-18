@@ -6,22 +6,22 @@
 @section('content')
     <section class="border-b border-[#d7e5f5] bg-gradient-to-r from-[#eaf3fc] via-[#f5f9ff] to-[#eef6fd] py-12 text-center">
         <div class="mx-auto max-w-[900px] px-4 sm:px-6 lg:px-8">
-            <span class="inline-block rounded-md bg-[#e4f6ee] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0e8a4e]">
+            <span class="hero-animate inline-block rounded-md bg-[#e4f6ee] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0e8a4e]">
                 Subscription &amp; Payment Module
             </span>
-            <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-[#0f2d59] sm:text-4xl">
+            <h1 class="hero-animate-delay-1 mt-3 text-2xl font-extrabold tracking-tight text-[#0f2d59] sm:text-4xl">
                 Transparent Recruitment Plans
             </h1>
-            <p class="mt-2.5 text-sm text-[#4a6385] sm:text-base">
+            <p class="hero-animate-delay-2 mt-2.5 text-sm text-[#4a6385] sm:text-base">
                 Start with 1 free doctor CV/contact unlock, post pay-per-job vacancies, or save with monthly and yearly hospital subscription plans.
             </p>
         </div>
     </section>
 
     <section class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="reveal-section grid grid-cols-1 gap-6 md:grid-cols-3">
             {{-- Pay-Per-Job --}}
-            <article class="flex flex-col justify-between rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-sm">
+            <article class="flex flex-col justify-between rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
                 <div>
                     <h2 class="text-xl font-extrabold text-[#0f2d59]">Pay-Per-Job</h2>
                     <p class="mt-1 text-xs text-[#526a8a]">Ideal for clinics &amp; single-role hiring</p>
@@ -39,7 +39,7 @@
             </article>
 
             {{-- Monthly Subscription --}}
-            <article class="flex flex-col justify-between rounded-2xl border-2 border-[#0b5ed7] bg-white p-6 shadow-[0_14px_34px_rgba(11,94,215,0.14)]">
+            <article class="flex flex-col justify-between rounded-2xl border-2 border-[#0b5ed7] bg-white p-6 shadow-[0_14px_34px_rgba(11,94,215,0.14)] transition-all duration-300 hover:-translate-y-1">
                 <div>
                     <div class="flex items-center justify-between">
                         <h2 class="text-xl font-extrabold text-[#0f2d59]">Monthly Plan</h2>
@@ -61,7 +61,7 @@
             </article>
 
             {{-- Yearly Subscription --}}
-            <article class="flex flex-col justify-between rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-sm">
+            <article class="flex flex-col justify-between rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
                 <div>
                     <h2 class="text-xl font-extrabold text-[#0f2d59]">Yearly Enterprise</h2>
                     <p class="mt-1 text-xs text-[#526a8a]">Maximum value for hospital chains</p>

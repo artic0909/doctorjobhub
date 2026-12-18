@@ -6,16 +6,16 @@
 @section('content')
     <section class="border-b border-[#d7e5f5] bg-gradient-to-r from-[#eaf3fc] via-[#f5f9ff] to-[#eef6fd] py-12">
         <div class="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#0b5ed7]">Contact Support</p>
-            <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-[#0f2d59] sm:text-4xl">Contact DrJobHub</h1>
-            <p class="mt-2 max-w-2xl text-sm text-[#4a6385] sm:text-base">
+            <p class="hero-animate text-xs font-bold uppercase tracking-wider text-[#0b5ed7]">Contact Support</p>
+            <h1 class="hero-animate-delay-1 mt-2 text-2xl font-extrabold tracking-tight text-[#0f2d59] sm:text-4xl">Contact DrJobHub</h1>
+            <p class="hero-animate-delay-2 mt-2 max-w-2xl text-sm text-[#4a6385] sm:text-base">
                 Have questions about doctor registration, hospital KYC verification, or featured hospital advertisements? Reach out to our team.
             </p>
         </div>
     </section>
 
     <section class="mx-auto max-w-[1100px] px-4 py-12 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="reveal-section grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div class="space-y-4 lg:col-span-5">
                 <div class="rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-xs">
                     <h2 class="text-lg font-extrabold text-[#0f2d59]">Direct Contact</h2>

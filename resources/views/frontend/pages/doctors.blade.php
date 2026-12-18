@@ -8,11 +8,11 @@
         <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
                 <div class="max-w-2xl">
-                    <span class="inline-block rounded-md bg-emerald-400/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300">
+                    <span class="hero-animate inline-block rounded-md bg-emerald-400/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300">
                         For Hospitals &bull; 1 Free CV / Contact Unlock
                     </span>
-                    <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Find Qualified Doctors Across India</h1>
-                    <p class="mt-2.5 text-sm leading-relaxed text-sky-100/90 sm:text-base">
+                    <h1 class="hero-animate-delay-1 mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">Find Qualified Doctors Across India</h1>
+                    <p class="hero-animate-delay-2 mt-2.5 text-sm leading-relaxed text-sky-100/90 sm:text-base">
                         Filter verified doctor profiles by speciality, location, qualification, and availability. View PDF CVs, shortlist candidates, and contact talent directly.
                     </p>
                 </div>
@@ -87,7 +87,7 @@
 
         <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             @foreach ($doctors as $doc)
-                <article class="flex flex-col justify-between rounded-2xl border border-[#d7e5f5] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#0b5ed7]/40 hover:shadow-md">
+                <article class="reveal-section flex flex-col justify-between rounded-2xl border border-[#d7e5f5] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#0b5ed7]/40 hover:shadow-[0_14px_30px_rgba(11,94,215,0.1)]">
                     <div>
                         <div class="flex items-start justify-between gap-2">
                             <span class="rounded-md bg-[#e8f7ef] px-2.5 py-1 text-[11px] font-bold text-[#0e8a4e]">&#10003; KYC Verified</span>

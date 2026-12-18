@@ -5,7 +5,7 @@
 
 @section('content')
     <section class="mx-auto max-w-[480px] px-4 py-14 sm:px-6">
-        <div class="rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-[0_12px_32px_rgba(15,45,89,0.08)] sm:p-8">
+        <div class="hero-animate rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-[0_12px_32px_rgba(15,45,89,0.08)] sm:p-8">
             <span class="rounded-md bg-[#eef5fc] px-2.5 py-1 text-xs font-bold text-[#0b5ed7]">Account Recovery</span>
             <h1 class="mt-3 text-2xl font-extrabold text-[#0f2d59]">Forgot Password?</h1>
             <p class="mt-1.5 text-sm text-[#4a6385]">Enter your registered email or mobile number and we will send a password reset link or OTP.</p>

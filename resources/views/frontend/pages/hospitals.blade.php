@@ -8,9 +8,9 @@
         <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-wider text-[#0b5ed7]">Verified Healthcare Employers</p>
-                    <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-[#0f2d59] sm:text-4xl">Hospital Directory</h1>
-                    <p class="mt-2 max-w-2xl text-sm text-[#4a6385]">Browse accredited hospitals and promote your medical facility to doctors nationwide.</p>
+                    <p class="hero-animate text-xs font-bold uppercase tracking-wider text-[#0b5ed7]">Verified Healthcare Employers</p>
+                    <h1 class="hero-animate-delay-1 mt-2 text-2xl font-extrabold tracking-tight text-[#0f2d59] sm:text-4xl">Hospital Directory</h1>
+                    <p class="hero-animate-delay-2 mt-2 max-w-2xl text-sm text-[#4a6385]">Browse accredited hospitals and promote your medical facility to doctors nationwide.</p>
                 </div>
                 <a href="{{ route('hospital.register') }}" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0b5ed7] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#084298]">
                     Register &amp; Advertise Hospital &rarr;
@@ -33,7 +33,7 @@
 
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             @foreach ($hospitals as $hosp)
-                <article class="flex flex-col justify-between rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[#0b5ed7]/40 hover:shadow-md">
+                <article class="reveal-section flex flex-col justify-between rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#0b5ed7]/40 hover:shadow-[0_14px_30px_rgba(11,94,215,0.1)]">
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <span class="rounded-md bg-[#e8f7ef] px-2.5 py-0.5 text-[11px] font-bold text-[#0e8a4e]">&#10003; KYC Verified</span>

@@ -6,18 +6,18 @@
 @section('content')
     <section class="border-b border-[#d7e5f5] bg-gradient-to-r from-[#eaf3fc] via-[#f5f9ff] to-[#eef6fd] py-12">
         <div class="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#0e8a4e]">About DrJobHub</p>
-            <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-[#0f2d59] sm:text-4xl">
+            <p class="hero-animate text-xs font-bold uppercase tracking-wider text-[#0e8a4e]">About DrJobHub</p>
+            <h1 class="hero-animate-delay-1 mt-2 text-2xl font-extrabold tracking-tight text-[#0f2d59] sm:text-4xl">
                 Connecting Doctors with Hospitals for Better Healthcare
             </h1>
-            <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#4a6385]">
+            <p class="hero-animate-delay-2 mt-3 max-w-2xl text-sm leading-relaxed text-[#4a6385] sm:text-base">
                 DrJobHub.co.in is built specifically for India’s medical ecosystem — helping qualified doctors discover verified hospital careers and enabling hospitals to recruit specialists faster.
             </p>
         </div>
     </section>
 
     <section class="mx-auto max-w-[1100px] px-4 py-12 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div class="reveal-section grid grid-cols-1 gap-8 md:grid-cols-2">
             <div class="rounded-2xl border border-[#d7e5f5] bg-white p-6 shadow-xs">
                 <h2 class="text-xl font-extrabold text-[#0f2d59]">Our Mission</h2>
                 <p class="mt-3 text-sm leading-relaxed text-[#466082]">
