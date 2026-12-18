@@ -896,49 +896,6 @@
         </div>
     </section>
 
-    {{-- ======================================================
-         14. SEO DIRECTORY (Location, Qualification & Department)
-    ======================================================= --}}
-    <section id="browse-directory" class="border-t border-slate-200 bg-slate-50/70" aria-labelledby="directory-heading">
-        <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
-            <h2 id="directory-heading" class="text-xl font-bold tracking-tight text-slate-900">Browse hospital jobs directory</h2>
-            <div class="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                <div>
-                    <h3 class="border-b border-slate-200 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Top Cities</h3>
-                    <ul class="mt-3 space-y-1.5 text-sm text-slate-700">
-                        @foreach (['Mumbai', 'Delhi NCR', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Pune', 'Ahmedabad'] as $city)
-                            <li><a href="{{ route('home', ['location' => \Illuminate\Support\Str::slug($city)]) }}#latest-vacancies" class="hover:text-[#0a4d9c] hover:underline">{{ $city }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="border-b border-slate-200 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Top States</h3>
-                    <ul class="mt-3 space-y-1.5 text-sm text-slate-700">
-                        @foreach (['Maharashtra', 'Karnataka', 'Tamil Nadu', 'West Bengal', 'Gujarat', 'Telangana', 'Uttar Pradesh', 'Rajasthan'] as $state)
-                            <li><a href="{{ route('home', ['location' => \Illuminate\Support\Str::slug($state)]) }}#latest-vacancies" class="hover:text-[#0a4d9c] hover:underline">{{ $state }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="border-b border-slate-200 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Departments</h3>
-                    <ul class="mt-3 space-y-1.5 text-sm text-slate-700">
-                        @foreach (['Cardiology', 'Paediatrics', 'Radiology', 'Orthopaedics', 'Gynaecology', 'Neurology', 'General Medicine', 'General Surgery'] as $dept)
-                            <li><a href="{{ route('home', ['speciality' => \Illuminate\Support\Str::slug($dept)]) }}#latest-vacancies" class="hover:text-[#0a4d9c] hover:underline">{{ $dept }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="border-b border-slate-200 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">By Qualification</h3>
-                    <ul class="mt-3 space-y-1.5 text-sm text-slate-700">
-                        @foreach (['MBBS Jobs' => 'mbbs', 'MD Jobs' => 'md', 'MS Jobs' => 'ms', 'DNB Vacancies' => 'dnb', 'DM / MCh Super Speciality' => 'dm'] as $label => $slug)
-                            <li><a href="{{ route('home', ['qualification' => $slug]) }}#latest-vacancies" class="hover:text-[#0a4d9c] hover:underline">{{ $label }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
 
 @endsection
 
