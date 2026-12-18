@@ -158,7 +158,7 @@
                             <h2 class="text-[16px] font-extrabold text-[#0f2d59]">I am a Doctor</h2>
                             <p class="mt-0.5 text-[12px] leading-snug text-[#4d6687]">Find medical jobs matching your qualification.</p>
                             <a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#latest-vacancies' }}"
-                               class="mt-2.5 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#0e8a4e] to-[#0a6e3d] px-4 py-1.5 text-[12px] font-bold text-white shadow-sm transition-all hover:shadow-md">
+                               class="mt-2.5 inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#0e8a4e] to-[#0a6e3d] px-4 py-2 text-[12px] font-bold text-white shadow-sm transition-all hover:shadow-md">
                                 Register as Doctor <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
@@ -189,7 +189,7 @@
                             <h2 class="text-[16px] font-extrabold text-[#0f2d59]">I represent a Hospital</h2>
                             <p class="mt-0.5 text-[12px] leading-snug text-[#4d6687]">Post vacancies and connect with qualified doctors.</p>
                             <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#hospital-ads' }}"
-                               class="mt-2.5 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-4 py-1.5 text-[12px] font-bold text-white shadow-sm transition-all hover:shadow-md">
+                               class="mt-2.5 inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-4 py-2 text-[12px] font-bold text-white shadow-sm transition-all hover:shadow-md">
                                 Register Hospital <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
@@ -200,24 +200,25 @@
     </section>
 
     {{-- ======================================================
-         2. FLOATING SEARCH MEDICAL JOBS BAR (Mockup Style)
+         2. FLOATING SEARCH MEDICAL JOBS BAR (With Top Labels + State & City)
     ======================================================= --}}
     <section id="job-search" class="relative z-20 -mt-10 px-4 sm:px-6 lg:px-8" aria-label="Search medical jobs">
-        <div class="mx-auto max-w-[1160px] rounded-2xl border border-[#cde0f5] bg-white p-4 shadow-[0_16px_42px_rgba(15,45,89,0.12)] sm:p-5">
+        <div class="mx-auto max-w-[1200px] rounded-2xl border border-[#cde0f5] bg-white p-4 shadow-[0_16px_42px_rgba(15,45,89,0.12)] sm:p-5">
             <form action="{{ route('home') }}#latest-vacancies" method="GET" role="search" aria-label="Search medical jobs">
-                <div class="mb-3 flex items-center gap-2">
+                <div class="mb-3.5 flex items-center gap-2">
                     <svg class="h-5 w-5 text-[#0b5ed7]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"/>
                     </svg>
                     <h2 class="text-[16px] font-extrabold text-[#0f2d59]">Search Medical Jobs</h2>
                 </div>
 
-                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-center">
-                    <div class="lg:col-span-3">
-                        <label for="search-speciality" class="sr-only">Select Speciality</label>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+                    {{-- Speciality --}}
+                    <div class="lg:col-span-2">
+                        <label for="search-speciality" class="mb-1.5 block text-xs font-bold text-[#1e3a5f]">Speciality</label>
                         <select id="search-speciality" name="speciality"
-                                class="w-full rounded-xl border border-[#d4e3f3] bg-[#f8fbff] px-3.5 py-3 text-sm font-medium text-[#1e3a5f] transition focus:border-[#0b5ed7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0b5ed7]/20">
-                            <option value="">Select Speciality</option>
+                                class="h-11 w-full rounded-lg border border-[#d4e3f3] bg-[#f8fbff] px-3 text-sm font-medium text-[#1e3a5f] transition focus:border-[#0b5ed7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0b5ed7]/20">
+                            <option value="">All Specialities</option>
                             <option value="general-medicine" @selected(request('speciality') === 'general-medicine')>General Medicine</option>
                             <option value="cardiology" @selected(request('speciality') === 'cardiology')>Cardiology</option>
                             <option value="surgery" @selected(request('speciality') === 'surgery')>Surgery</option>
@@ -229,26 +230,46 @@
                         </select>
                     </div>
 
-                    <div class="lg:col-span-3">
-                        <label for="search-location" class="sr-only">Select Location</label>
-                        <select id="search-location" name="location"
-                                class="w-full rounded-xl border border-[#d4e3f3] bg-[#f8fbff] px-3.5 py-3 text-sm font-medium text-[#1e3a5f] transition focus:border-[#0b5ed7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0b5ed7]/20">
-                            <option value="">Select Location</option>
-                            <option value="mumbai" @selected(request('location') === 'mumbai')>Mumbai, Maharashtra</option>
-                            <option value="delhi-ncr" @selected(request('location') === 'delhi-ncr')>Delhi NCR</option>
-                            <option value="bengaluru" @selected(request('location') === 'bengaluru')>Bengaluru, Karnataka</option>
-                            <option value="kolkata" @selected(request('location') === 'kolkata')>Kolkata, West Bengal</option>
-                            <option value="hyderabad" @selected(request('location') === 'hyderabad')>Hyderabad, Telangana</option>
-                            <option value="chennai" @selected(request('location') === 'chennai')>Chennai, Tamil Nadu</option>
-                            <option value="pune" @selected(request('location') === 'pune')>Pune, Maharashtra</option>
+                    {{-- State --}}
+                    <div class="lg:col-span-2">
+                        <label for="search-state" class="mb-1.5 block text-xs font-bold text-[#1e3a5f]">State</label>
+                        <select id="search-state" name="state"
+                                class="h-11 w-full rounded-lg border border-[#d4e3f3] bg-[#f8fbff] px-3 text-sm font-medium text-[#1e3a5f] transition focus:border-[#0b5ed7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0b5ed7]/20">
+                            <option value="">All States</option>
+                            <option value="maharashtra" @selected(request('state') === 'maharashtra')>Maharashtra</option>
+                            <option value="delhi" @selected(request('state') === 'delhi')>Delhi NCR</option>
+                            <option value="karnataka" @selected(request('state') === 'karnataka')>Karnataka</option>
+                            <option value="west-bengal" @selected(request('state') === 'west-bengal')>West Bengal</option>
+                            <option value="telangana" @selected(request('state') === 'telangana')>Telangana</option>
+                            <option value="tamil-nadu" @selected(request('state') === 'tamil-nadu')>Tamil Nadu</option>
+                            <option value="gujarat" @selected(request('state') === 'gujarat')>Gujarat</option>
+                            <option value="rajasthan" @selected(request('state') === 'rajasthan')>Rajasthan</option>
                         </select>
                     </div>
 
+                    {{-- City --}}
                     <div class="lg:col-span-2">
-                        <label for="search-qualification" class="sr-only">Select Qualification</label>
+                        <label for="search-city" class="mb-1.5 block text-xs font-bold text-[#1e3a5f]">City</label>
+                        <select id="search-city" name="location"
+                                class="h-11 w-full rounded-lg border border-[#d4e3f3] bg-[#f8fbff] px-3 text-sm font-medium text-[#1e3a5f] transition focus:border-[#0b5ed7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0b5ed7]/20">
+                            <option value="">All Cities</option>
+                            <option value="mumbai" @selected(request('location') === 'mumbai')>Mumbai</option>
+                            <option value="new-delhi" @selected(request('location') === 'new-delhi')>New Delhi</option>
+                            <option value="bengaluru" @selected(request('location') === 'bengaluru')>Bengaluru</option>
+                            <option value="kolkata" @selected(request('location') === 'kolkata')>Kolkata</option>
+                            <option value="hyderabad" @selected(request('location') === 'hyderabad')>Hyderabad</option>
+                            <option value="chennai" @selected(request('location') === 'chennai')>Chennai</option>
+                            <option value="pune" @selected(request('location') === 'pune')>Pune</option>
+                            <option value="ahmedabad" @selected(request('location') === 'ahmedabad')>Ahmedabad</option>
+                        </select>
+                    </div>
+
+                    {{-- Qualification --}}
+                    <div class="lg:col-span-2">
+                        <label for="search-qualification" class="mb-1.5 block text-xs font-bold text-[#1e3a5f]">Qualification</label>
                         <select id="search-qualification" name="qualification"
-                                class="w-full rounded-xl border border-[#d4e3f3] bg-[#f8fbff] px-3.5 py-3 text-sm font-medium text-[#1e3a5f] transition focus:border-[#0b5ed7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0b5ed7]/20">
-                            <option value="">Select Qualification</option>
+                                class="h-11 w-full rounded-lg border border-[#d4e3f3] bg-[#f8fbff] px-3 text-sm font-medium text-[#1e3a5f] transition focus:border-[#0b5ed7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0b5ed7]/20">
+                            <option value="">All Qualifications</option>
                             <option value="mbbs" @selected(request('qualification') === 'mbbs')>MBBS</option>
                             <option value="md" @selected(request('qualification') === 'md')>MD</option>
                             <option value="ms" @selected(request('qualification') === 'ms')>MS</option>
@@ -257,11 +278,12 @@
                         </select>
                     </div>
 
+                    {{-- Experience --}}
                     <div class="lg:col-span-2">
-                        <label for="search-experience" class="sr-only">Experience</label>
+                        <label for="search-experience" class="mb-1.5 block text-xs font-bold text-[#1e3a5f]">Experience</label>
                         <select id="search-experience" name="experience"
-                                class="w-full rounded-xl border border-[#d4e3f3] bg-[#f8fbff] px-3.5 py-3 text-sm font-medium text-[#1e3a5f] transition focus:border-[#0b5ed7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0b5ed7]/20">
-                            <option value="">Experience</option>
+                                class="h-11 w-full rounded-lg border border-[#d4e3f3] bg-[#f8fbff] px-3 text-sm font-medium text-[#1e3a5f] transition focus:border-[#0b5ed7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0b5ed7]/20">
+                            <option value="">Any Experience</option>
                             <option value="0-2" @selected(request('experience') === '0-2')>0–2 yrs</option>
                             <option value="2-5" @selected(request('experience') === '2-5')>2–5 yrs</option>
                             <option value="5-10" @selected(request('experience') === '5-10')>5–10 yrs</option>
@@ -269,9 +291,10 @@
                         </select>
                     </div>
 
+                    {{-- Find Jobs Button --}}
                     <div class="sm:col-span-2 lg:col-span-2">
                         <button type="submit"
-                                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-3 text-sm font-bold text-white shadow-[0_6px_16px_rgba(11,94,215,0.3)] transition-all hover:scale-[1.02] hover:shadow-[0_10px_22px_rgba(11,94,215,0.36)]">
+                                class="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 text-sm font-bold text-white shadow-[0_6px_16px_rgba(11,94,215,0.28)] transition-all hover:scale-[1.02] hover:shadow-[0_10px_22px_rgba(11,94,215,0.34)]">
                             Find Jobs <span aria-hidden="true">&rarr;</span>
                         </button>
                     </div>
@@ -355,7 +378,7 @@
                     </ul>
                 </div>
 
-                <a href="#latest-vacancies" class="mt-5 inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:scale-[1.02]">
+                <a href="#latest-vacancies" class="mt-5 inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:scale-[1.02]">
                     Explore Jobs <span aria-hidden="true">&rarr;</span>
                 </a>
             </article>
@@ -440,7 +463,7 @@
                     </ul>
                 </div>
 
-                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#hospital-ads' }}" class="mt-5 inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:scale-[1.02]">
+                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#hospital-ads' }}" class="mt-5 inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#084298] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:scale-[1.02]">
                     Post a Vacancy <span aria-hidden="true">&rarr;</span>
                 </a>
             </article>
@@ -485,7 +508,7 @@
                 <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : 'mailto:admin@drjobhub.com' }}" class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#bfd7f2] bg-[#f8fbff] p-4 text-center transition-all hover:border-[#0b5ed7] hover:bg-white">
                     <span class="text-sm font-extrabold text-[#0f2d59]">Promote Your Hospital</span>
                     <span class="mt-1 text-xs text-[#526a8a]">Feature your hospital banner to reach verified doctors</span>
-                    <span class="mt-3 rounded-full bg-[#0b5ed7] px-4 py-1.5 text-xs font-bold text-white">Book Ad Space</span>
+                    <span class="mt-3 rounded-lg bg-[#0b5ed7] px-4 py-1.5 text-xs font-bold text-white">Book Ad Space</span>
                 </a>
             </div>
         </div>
@@ -531,7 +554,7 @@
                                 </p>
                             </div>
                             <a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#register-doctor' }}"
-                               class="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-gradient-to-r from-[#0e8a4e] to-[#0a6e3d] px-4 py-1.5 text-xs font-bold text-white shadow-sm transition hover:scale-105">
+                               class="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0e8a4e] to-[#0a6e3d] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:scale-105">
                                 Apply Now
                             </a>
                         </div>
@@ -627,7 +650,7 @@
                     <p class="mt-1 text-sm text-sky-100/90">Filter KYC-verified doctor CVs by speciality, location, and availability. Unlock your first candidate contact free.</p>
                 </div>
                 <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}"
-                   class="inline-flex shrink-0 items-center justify-center rounded-full bg-[#0e8a4e] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:scale-105 hover:bg-[#0a6e3d]">
+                   class="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0e8a4e] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:scale-105 hover:bg-[#0a6e3d]">
                     Claim 1 Free CV Unlock &rarr;
                 </a>
             </div>

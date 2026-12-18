@@ -77,12 +77,12 @@
             {{-- Auth Pill Buttons --}}
             <div class="hidden sm:flex items-center gap-2.5">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#0b5ed7] to-[#094db3] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#084298] hover:to-[#06357a]">
+                    <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#094db3] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#084298] hover:to-[#06357a]">
                         Dashboard
                     </a>
                 @else
                     <a href="{{ Route::has('login') ? route('login') : '#register' }}"
-                       class="inline-flex items-center justify-center rounded-full border-[1.5px] border-[#0b5ed7] bg-white px-5 py-2 text-sm font-semibold text-[#0b5ed7] transition-all hover:bg-[#eef5fc]">
+                       class="inline-flex items-center justify-center rounded-lg border-[1.5px] border-[#0b5ed7] bg-white px-5 py-2 text-sm font-semibold text-[#0b5ed7] transition-all hover:bg-[#eef5fc]">
                         Login
                     </a>
 
@@ -91,7 +91,7 @@
                                 data-dropdown-toggle="nav-register"
                                 aria-expanded="false"
                                 aria-haspopup="true"
-                                class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0b5ed7] to-[#094db3] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(11,94,215,0.28)] transition-all hover:from-[#084298] hover:to-[#06357a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5ed7] focus-visible:ring-offset-2">
+                                class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#0b5ed7] to-[#094db3] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(11,94,215,0.28)] transition-all hover:from-[#084298] hover:to-[#06357a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5ed7] focus-visible:ring-offset-2">
                             Register
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
@@ -149,11 +149,11 @@
 
         <div class="mt-4 grid grid-cols-1 gap-2.5 border-t border-[#e6eff8] pt-4 sm:hidden">
             @auth
-                <a href="{{ route('dashboard') }}" class="inline-flex justify-center rounded-full bg-[#0b5ed7] px-5 py-2.5 text-sm font-semibold text-white">Dashboard</a>
+                <a href="{{ route('dashboard') }}" class="inline-flex justify-center rounded-lg bg-[#0b5ed7] px-5 py-2.5 text-sm font-semibold text-white">Dashboard</a>
             @else
-                <a href="{{ Route::has('login') ? route('login') : '#register' }}" class="inline-flex justify-center rounded-full border border-[#0b5ed7] px-5 py-2.5 text-sm font-semibold text-[#0b5ed7]">Login</a>
-                <a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#register-doctor' }}" class="inline-flex justify-center rounded-full bg-[#0e8a4e] px-5 py-2.5 text-sm font-semibold text-white">Register as Doctor</a>
-                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}" class="inline-flex justify-center rounded-full bg-[#0b5ed7] px-5 py-2.5 text-sm font-semibold text-white">Register Hospital</a>
+                <a href="{{ Route::has('login') ? route('login') : '#register' }}" class="inline-flex justify-center rounded-lg border border-[#0b5ed7] px-5 py-2.5 text-sm font-semibold text-[#0b5ed7]">Login</a>
+                <a href="{{ Route::has('register') ? route('register', ['role' => 'doctor']) : '#register-doctor' }}" class="inline-flex justify-center rounded-lg bg-[#0e8a4e] px-5 py-2.5 text-sm font-semibold text-white">Register as Doctor</a>
+                <a href="{{ Route::has('register') ? route('register', ['role' => 'hospital']) : '#register-hospital' }}" class="inline-flex justify-center rounded-lg bg-[#0b5ed7] px-5 py-2.5 text-sm font-semibold text-white">Register Hospital</a>
             @endauth
         </div>
     </div>
