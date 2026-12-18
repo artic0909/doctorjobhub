@@ -37,7 +37,7 @@
     {{-- Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     {{-- Vite Assets --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -46,7 +46,7 @@
     @stack('structured_data')
     @stack('styles')
 </head>
-<body class="bg-white text-slate-900 font-sans antialiased selection:bg-[#0a4d9c]/15 selection:text-[#0a4d9c]">
+<body class="bg-[#f4f8fd] text-[#0f2d59] font-sans antialiased selection:bg-[#0b5ed7]/15 selection:text-[#0b5ed7]">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#0b5ed7] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">
         Skip to main content
     </a>
@@ -119,6 +119,27 @@
                     });
                 }
             });
+
+            // Smooth scroll reveal observer
+            const revealEls = document.querySelectorAll('.reveal-section');
+            if ('IntersectionObserver' in window && revealEls.length) {
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+                revealEls.forEach(function (el) {
+                    observer.observe(el);
+                });
+            } else {
+                revealEls.forEach(function (el) {
+                    el.classList.add('is-visible');
+                });
+            }
         })();
     </script>
     @stack('scripts')
