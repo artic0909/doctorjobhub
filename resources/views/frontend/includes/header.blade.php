@@ -66,6 +66,9 @@
                     </div>
                 </div>
 
+                <a href="{{ route('plans.index') }}" class="rounded-lg px-3 py-2 text-[14.5px] font-semibold text-[#1e3a5f] transition-colors hover:bg-[#eef5fc] hover:text-[#0b5ed7]">
+                    Pricing
+                </a>
                 <a href="{{ route('about') }}" class="rounded-lg px-3 py-2 text-[14.5px] font-semibold text-[#1e3a5f] transition-colors hover:bg-[#eef5fc] hover:text-[#0b5ed7]">
                     About Us
                 </a>
