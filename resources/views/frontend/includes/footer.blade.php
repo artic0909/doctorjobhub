@@ -3,11 +3,11 @@
         <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-6">
             {{-- Brand & Contact Column --}}
             <div class="lg:col-span-2">
-                <a href="{{ route('home') }}" class="inline-flex rounded-lg bg-white p-2 shadow-xs" aria-label="DrJobHub Home">
+                <a href="{{ route('home') }}" class="inline-flex rounded-lg bg-white p-2.5 shadow-xs" aria-label="DrJobHub Home">
                     <img src="{{ asset('logo.png') }}"
                          alt="DrJobHub.co.in – Healthcare Recruitment Platform"
-                         class="h-12 w-auto object-contain"
-                         width="160" height="48" loading="lazy">
+                         class="h-16 w-auto object-contain sm:h-[70px]"
+                         width="220" height="70" loading="lazy">
                 </a>
                 <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
                     DrJobHub.co.in is India’s dedicated healthcare recruitment platform connecting KYC-verified doctors with accredited hospitals for medical jobs, CV search, and transparent hiring.

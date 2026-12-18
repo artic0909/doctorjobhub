@@ -1,13 +1,13 @@
 <header class="sticky top-0 z-50 border-b border-slate-200 bg-white">
     <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div class="flex h-[68px] items-center justify-between gap-6">
+        <div class="flex h-[76px] items-center justify-between gap-6">
             {{-- Brand Logo from public/logo.png --}}
             <div class="flex items-center gap-8">
                 <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0a4d9c]" aria-label="DrJobHub Home">
                     <img src="{{ asset('logo.png') }}"
                          alt="DrJobHub.co.in – Connecting Doctors with Hospitals"
-                         class="h-11 w-auto object-contain sm:h-12"
-                         width="140" height="48">
+                         class="h-13 w-auto object-contain sm:h-14"
+                         width="180" height="56">
                 </a>
 
                 {{-- Desktop Navigation --}}
