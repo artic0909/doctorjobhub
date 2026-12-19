@@ -31,8 +31,9 @@
     <meta name="twitter:image" content="@yield('og_image', asset('images/hero-bg.jpg'))">
 
     {{-- Favicon --}}
-    <link rel="icon" href="{{ asset('logo.png') }}" type="image/png">
-    <link rel="apple-touch-icon" href="{{ asset('logo.png') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" href="{{ asset('icon.png') }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ asset('icon.png') }}">
 
     {{-- Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
