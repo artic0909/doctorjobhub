@@ -17,7 +17,7 @@
                         <span class="text-slate-500">Email:</span>
                         <a href="mailto:admin@drjobhub.com" class="font-medium text-sky-400 hover:text-sky-300 hover:underline">admin@drjobhub.com</a>
                     </p>
-                    <p class="text-xs text-slate-500">Pan-India Medical &amp; Hospital Job Network</p>
+                    <p class="text-xs text-slate-500">Jaipur, Rajasthan &bull; Pan-India Medical Job Network</p>
                 </div>
             </div>
 
