@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrJobHub.co.in | Connecting Doctors with Hospitals</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F2B4C',
+                            dark: '#0A1E36',
+                            light: '#1A3E68',
+                        },
+                        tealbrand: {
+                            DEFAULT: '#007F7D',
+                            dark: '#006664',
+                            light: '#00A3A1',
+                        },
+                        aqua: {
+                            soft: '#CFF0F4',
+                            mid: '#6CC4D4',
+                            deep: '#1B81A3',
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 12px 40px -8px rgba(15, 43, 76, 0.12)',
+                        'card-hover': '0 20px 45px -12px rgba(0, 127, 125, 0.18)',
+                        'nav': '0 4px 20px -2px rgba(15, 43, 76, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hero Sweeping Gradient matching About Us design */
+        .hero-bg {
+            background:
+                radial-gradient(circle at 85% 25%, rgba(27, 129, 163, 0.92) 0%, rgba(27, 129, 163, 0.35) 40%, transparent 72%),
+                radial-gradient(circle at 60% 75%, rgba(108, 196, 212, 0.55) 0%, transparent 55%),
+                linear-gradient(108deg, #FFFFFF 0%, #FFFFFF 36%, #EAF9FB 56%, #B4E5EC 78%, #1B81A3 100%);
+        }
+
+        /* Glassmorphism utilities */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+        }
+
+        .glass-stats {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(242,251,252,0.92) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        /* Subtle floating animations for hero cards */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(6px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        .animate-float-reverse {
+            animation: floatReverse 6s ease-in-out infinite;
+        }
+
+        /* Active Nav Underline */
+        .nav-link-active {
+            color: #007F7D;
+            font-weight: 700;
+            position: relative;
+        }
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #007F7D;
+            border-radius: 9999px;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #007F7D;
+        }
+
+        /* Toast transition */
+        .toast-enter {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .toast-exit {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- ==================== HEADER NAVIGATION ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-nav border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Left: Custom Uploaded Logo Image -->
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <img src="DrHubJob.co.in Logo.jpeg" alt="DrJobHub.co.in Logo" class="h-12 sm:h-14 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
+                </a>
+
+                <!-- Center Navigation Links (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-slate-700">
+                    <a href="#home" class="nav-link-active transition-colors">Home</a>
+                    <a href="#jobs" class="hover:text-tealbrand transition-colors">Find Jobs</a>
+                    <a href="#for-hospitals" class="hover:text-tealbrand transition-colors">For Hospitals</a>
+                    <a href="#subscription" class="hover:text-tealbrand transition-colors">Subscription</a>
+                    <a href="#advertisements" class="hover:text-tealbrand transition-colors">Featured Ads</a>
+                    <a href="#how-it-works" class="hover:text-tealbrand transition-colors">About Us</a>
+                    <a href="#footer" class="hover:text-tealbrand transition-colors">Contact Us</a>
+                </nav>
+
+                <!-- Right CTAs (Desktop) -->
+                <div class="hidden sm:flex items-center gap-3 shrink-0">
+                    <button onclick="openAdminLoginModal()" class="px-3.5 py-2 text-xs font-bold text-slate-600 hover:text-navy bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-xl transition-all duration-200 inline-flex items-center gap-1.5" title="Admin Portal Login">
+                        <i class="fa-solid fa-shield-halved text-tealbrand"></i>
+                        <span>Admin</span>
+                    </button>
+                    <button onclick="openAuthModal('login')" class="px-5 py-2.5 text-sm font-bold text-navy border-2 border-navy/20 hover:border-navy hover:bg-navy/5 rounded-xl transition-all duration-200">
+                        Login
+                    </button>
+                    <button onclick="openAuthModal('register')" class="px-5 py-2.5 text-sm font-bold text-white bg-tealbrand hover:bg-tealbrand-dark shadow-md hover:shadow-lg rounded-xl transition-all duration-200">
+                        Register
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobileMenuBtn" aria-label="Toggle menu" class="lg:hidden p-2.5 rounded-xl text-navy hover:bg-slate-100 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-lg px-4 pt-3 pb-5 space-y-2">
+            <div class="px-2 pb-2 mb-1 border-b border-slate-100 flex items-center justify-between">
+                <img src="DrHubJob.co.in Logo.jpeg" alt="DrJobHub.co.in Logo" class="h-10 w-auto object-contain mix-blend-multiply">
+            </div>
+            <a href="#home" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl bg-tealbrand/10 text-tealbrand font-bold">Home</a>
+            <a href="#jobs" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium">Find Jobs</a>
+            <a href="#for-hospitals" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium">For Hospitals</a>
+            <a href="#subscription" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium">Subscription</a>
+            <a href="#advertisements" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium">Featured Ads</a>
+            <a href="#how-it-works" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium">About Us</a>
+            <a href="#footer" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium">Contact Us</a>
+            <div class="pt-3 flex gap-3 border-t border-slate-100">
+                <button onclick="closeMobileMenu(); openAuthModal('login')" class="flex-1 py-2.5 text-sm font-bold text-navy border-2 border-navy/25 rounded-xl">Login</button>
+                <button onclick="closeMobileMenu(); openAuthModal('register')" class="flex-1 py-2.5 text-sm font-bold text-white bg-tealbrand rounded-xl">Register</button>
+            </div>
+            <button onclick="closeMobileMenu(); openAdminLoginModal()" class="w-full py-2.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                <i class="fa-solid fa-shield-halved text-tealbrand"></i>
+                <span>Admin Portal Login</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative hero-bg pt-12 sm:pt-16 lg:pt-20 pb-36 sm:pb-32 overflow-hidden">
+        <!-- Decorative Translucent Background Graphics (Medical Plus & Network Nodes) -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+            <!-- Network SVG top right -->
+            <svg class="absolute -top-6 right-0 w-96 h-96 opacity-25 text-white" viewBox="0 0 300 300" fill="none">
+                <circle cx="240" cy="60" r="5" fill="currentColor"/>
+                <circle cx="180" cy="90" r="4" fill="currentColor"/>
+                <circle cx="260" cy="140" r="6" fill="currentColor"/>
+                <circle cx="150" cy="40" r="3" fill="currentColor"/>
+                <circle cx="210" cy="180" r="4" fill="currentColor"/>
+                <circle cx="120" cy="130" r="3" fill="currentColor"/>
+                <path d="M150 40L240 60L180 90L260 140L210 180L120 130L180 90M150 40L180 90M240 60L260 140" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <!-- Translucent Plus Signs -->
+            <div class="hidden md:block absolute top-16 left-[52%] text-white/50 text-5xl font-light select-none">+</div>
+            <div class="hidden md:block absolute bottom-44 left-[44%] text-tealbrand/20 text-4xl font-light select-none">+</div>
+            <div class="hidden md:block absolute bottom-40 right-[8%] text-white/40 text-6xl font-light select-none">+</div>
+            <!-- Faint hospital silhouette bottom right -->
+            <svg class="hidden lg:block absolute bottom-12 right-6 w-40 h-40 text-white/15" viewBox="0 0 100 100" fill="currentColor">
+                <rect x="20" y="30" width="60" height="70" rx="4"/>
+                <rect x="44" y="15" width="12" height="20" rx="2"/>
+                <rect x="35" y="45" width="10" height="10" fill="#1B81A3" opacity="0.4"/>
+                <rect x="55" y="45" width="10" height="10" fill="#1B81A3" opacity="0.4"/>
+                <rect x="35" y="65" width="10" height="10" fill="#1B81A3" opacity="0.4"/>
+                <rect x="55" y="65" width="10" height="10" fill="#1B81A3" opacity="0.4"/>
+                <path d="M47 22H53M50 19V25" stroke="white" stroke-width="2.5"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Left Column: Headlines + Interactive Search Bar -->
+                <div class="lg:col-span-6 space-y-6 text-left">
+                    <!-- Pill Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-tealbrand/30 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-tealbrand animate-pulse"></span>
+                        <span class="text-xs font-bold tracking-wider text-tealbrand uppercase">India's #1 Doctor Job Network</span>
+                    </div>
+
+                    <!-- Bold Navy Headline -->
+                    <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-navy leading-[1.14] tracking-tight">
+                        Find Your Next <span class="text-tealbrand">Medical Career</span> Opportunity
+                    </h1>
+
+                    <!-- Subtext -->
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+                        Connecting verified doctors, surgeons, and healthcare specialists directly with accredited hospitals and clinics across India—with zero commission and transparent hiring.
+                    </p>
+
+                    <!-- Glassmorphic Interactive Job Search Bar -->
+                    <form id="heroSearchForm" onsubmit="handleHeroSearch(event)" class="glass-card rounded-2xl p-2.5 sm:p-3 shadow-glass max-w-2xl">
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <!-- Specialty / Role Input -->
+                            <div class="flex-1 flex items-center gap-2.5 bg-white rounded-xl px-3.5 py-3 border border-slate-200 focus-within:border-tealbrand focus-within:ring-2 focus-within:ring-tealbrand/15 transition-all">
+                                <i class="fa-solid fa-stethoscope text-tealbrand"></i>
+                                <input id="searchKeyword" type="text" placeholder="Specialty or Role (e.g. Cardiologist)" class="w-full text-sm text-navy placeholder-slate-400 focus:outline-none bg-transparent">
+                            </div>
+                            <!-- Location Select -->
+                            <div class="sm:w-44 flex items-center gap-2.5 bg-white rounded-xl px-3.5 py-3 border border-slate-200 focus-within:border-tealbrand focus-within:ring-2 focus-within:ring-tealbrand/15 transition-all">
+                                <i class="fa-solid fa-location-dot text-tealbrand"></i>
+                                <select id="searchLocation" class="w-full text-sm text-navy focus:outline-none bg-transparent cursor-pointer">
+                                    <option value="">All Locations</option>
+                                    <option value="Bengaluru">Bengaluru</option>
+                                    <option value="Delhi">Delhi NCR</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Jaipur">Jaipur</option>
+                                    <option value="Lucknow">Lucknow</option>
+                                    <option value="Gurugram">Gurugram</option>
+                                </select>
+                            </div>
+                            <!-- Search Button -->
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 shrink-0">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span>Search Jobs</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Popular Searches Quick-Filter Pills -->
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <span class="text-xs font-semibold text-slate-500 mr-1">Popular:</span>
+                        <button onclick="quickFilterSpecialty('Cardiology')" class="px-3 py-1 rounded-full bg-white/80 hover:bg-tealbrand hover:text-white text-xs font-semibold text-navy border border-slate-200/80 transition-all shadow-sm">Cardiology</button>
+                        <button onclick="quickFilterSpecialty('Orthopedics')" class="px-3 py-1 rounded-full bg-white/80 hover:bg-tealbrand hover:text-white text-xs font-semibold text-navy border border-slate-200/80 transition-all shadow-sm">Orthopedics</button>
+                        <button onclick="quickFilterSpecialty('General Physician')" class="px-3 py-1 rounded-full bg-white/80 hover:bg-tealbrand hover:text-white text-xs font-semibold text-navy border border-slate-200/80 transition-all shadow-sm">General Physician</button>
+                        <button onclick="quickFilterSpecialty('Pediatrics')" class="px-3 py-1 rounded-full bg-white/80 hover:bg-tealbrand hover:text-white text-xs font-semibold text-navy border border-slate-200/80 transition-all shadow-sm">Pediatrics</button>
+                        <button onclick="quickFilterSpecialty('ICU Specialist')" class="px-3 py-1 rounded-full bg-white/80 hover:bg-tealbrand hover:text-white text-xs font-semibold text-navy border border-slate-200/80 transition-all shadow-sm">ICU Specialist</button>
+                    </div>
+
+                    <!-- Dual Hero CTAs -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#jobs" class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-briefcase-medical"></i>
+                            <span>Explore Featured Jobs</span>
+                        </a>
+                        <button onclick="openAdvertiseModal()" class="px-6 py-3 rounded-xl bg-white/90 hover:bg-white text-tealbrand border-2 border-tealbrand/30 hover:border-tealbrand font-bold text-sm shadow-sm transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-bullhorn"></i>
+                            <span>Advertise With Us</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlapping Bottom Glassmorphic Stats Bar -->
+        <div class="absolute bottom-0 left-0 right-0 translate-y-1/2 z-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="glass-stats rounded-3xl shadow-glass px-6 py-6 sm:py-7 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 lg:divide-x divide-slate-200/80">
+                    <!-- Stat 1 -->
+                    <div class="flex items-center justify-center sm:justify-start lg:justify-center gap-3.5 px-2">
+                        <div class="w-12 h-12 rounded-2xl bg-tealbrand/10 text-tealbrand flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">50,000+</div>
+                            <div class="text-xs sm:text-sm font-medium text-slate-500">Verified Doctors</div>
+                        </div>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="flex items-center justify-center sm:justify-start lg:justify-center gap-3.5 px-2">
+                        <div class="w-12 h-12 rounded-2xl bg-aqua-deep/10 text-aqua-deep flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-hospital"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">1,200+</div>
+                            <div class="text-xs sm:text-sm font-medium text-slate-500">Hospitals & Clinics</div>
+                        </div>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="flex items-center justify-center sm:justify-start lg:justify-center gap-3.5 px-2">
+                        <div class="w-12 h-12 rounded-2xl bg-tealbrand/10 text-tealbrand flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">25+</div>
+                            <div class="text-xs sm:text-sm font-medium text-slate-500">Medical Specialities</div>
+                        </div>
+                    </div>
+                    <!-- Stat 4 -->
+                    <div class="flex items-center justify-center sm:justify-start lg:justify-center gap-3.5 px-2">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-tealbrand flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">98%</div>
+                            <div class="text-xs sm:text-sm font-medium text-slate-500">Successful Match Rate</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bottom Centered Pill Tag -->
+                <div class="flex justify-center -mt-3">
+                    <div class="bg-white border border-slate-200/80 shadow-sm rounded-full px-5 py-1.5 text-[11px] sm:text-xs font-bold text-navy tracking-wide">
+                        Trust &bull; Transparency &bull; Excellence &bull; Innovation
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spacer for Overlapping Stats Bar -->
+    <div class="h-32 sm:h-28 lg:h-24"></div>
+
+    <!-- ==================== BROWSE BY MEDICAL SPECIALTY ==================== -->
+    <section id="specialties" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-tealbrand">Explore Roles</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">Browse by Medical Specialty</h2>
+                </div>
+                <button onclick="clearAllFilters()" class="inline-flex items-center gap-2 text-sm font-bold text-tealbrand hover:text-navy transition-colors">
+                    <span>View All Specialties</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Specialty Cards generated/static clickable -->
+                <button onclick="quickFilterSpecialty('Cardiology')" class="group text-left bg-[#F8FAFC] hover:bg-white border border-slate-200/70 hover:border-tealbrand/40 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-tealbrand/10 group-hover:bg-tealbrand text-tealbrand group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-tealbrand transition-colors">Cardiology</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">142 Open Positions</p>
+                </button>
+
+                <button onclick="quickFilterSpecialty('Neurology')" class="group text-left bg-[#F8FAFC] hover:bg-white border border-slate-200/70 hover:border-tealbrand/40 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-aqua-deep/10 group-hover:bg-aqua-deep text-aqua-deep group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-tealbrand transition-colors">Neurology</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">86 Open Positions</p>
+                </button>
+
+                <button onclick="quickFilterSpecialty('Orthopedics')" class="group text-left bg-[#F8FAFC] hover:bg-white border border-slate-200/70 hover:border-tealbrand/40 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-tealbrand/10 group-hover:bg-tealbrand text-tealbrand group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors">
+                        <i class="fa-solid fa-bone"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-tealbrand transition-colors">Orthopedics</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">118 Open Positions</p>
+                </button>
+
+                <button onclick="quickFilterSpecialty('Pediatrics')" class="group text-left bg-[#F8FAFC] hover:bg-white border border-slate-200/70 hover:border-tealbrand/40 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-aqua-deep/10 group-hover:bg-aqua-deep text-aqua-deep group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors">
+                        <i class="fa-solid fa-baby"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-tealbrand transition-colors">Pediatrics</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">94 Open Positions</p>
+                </button>
+
+                <button onclick="quickFilterSpecialty('Gynecology')" class="group text-left bg-[#F8FAFC] hover:bg-white border border-slate-200/70 hover:border-tealbrand/40 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-tealbrand/10 group-hover:bg-tealbrand text-tealbrand group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors">
+                        <i class="fa-solid fa-person-pregnant"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-tealbrand transition-colors">Gynecology</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">110 Open Positions</p>
+                </button>
+
+                <button onclick="quickFilterSpecialty('General Surgery')" class="group text-left bg-[#F8FAFC] hover:bg-white border border-slate-200/70 hover:border-tealbrand/40 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-aqua-deep/10 group-hover:bg-aqua-deep text-aqua-deep group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors">
+                        <i class="fa-solid fa-kit-medical"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-tealbrand transition-colors">General Surgery</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">165 Open Positions</p>
+                </button>
+
+                <button onclick="quickFilterSpecialty('Radiology')" class="group text-left bg-[#F8FAFC] hover:bg-white border border-slate-200/70 hover:border-tealbrand/40 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-tealbrand/10 group-hover:bg-tealbrand text-tealbrand group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors">
+                        <i class="fa-solid fa-x-ray"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-tealbrand transition-colors">Radiology</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">78 Open Positions</p>
+                </button>
+
+                <button onclick="quickFilterSpecialty('ICU Specialist')" class="group text-left bg-[#F8FAFC] hover:bg-white border border-slate-200/70 hover:border-tealbrand/40 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-aqua-deep/10 group-hover:bg-aqua-deep text-aqua-deep group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors">
+                        <i class="fa-solid fa-truck-medical"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-tealbrand transition-colors">Emergency & ICU</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">129 Open Positions</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURED DOCTOR JOBS ==================== -->
+    <section id="jobs" class="py-16 sm:py-20 bg-[#F4F9FA]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-tealbrand">Verified Openings</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">Featured Doctor Jobs</h2>
+                    <p id="resultsCounter" class="text-sm text-slate-500 mt-1.5 font-medium">Showing 6 verified opportunities across India</p>
+                </div>
+
+                <!-- Clear Active Filters button (hidden when none) -->
+                <button id="resetFiltersBtn" onclick="clearAllFilters()" class="hidden self-start md:self-auto px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-navy hover:bg-slate-50 transition-colors">
+                    <i class="fa-solid fa-rotate-left mr-1.5"></i> Reset Filters
+                </button>
+            </div>
+
+            <!-- Interactive Job Type Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-2 mb-8">
+                <button onclick="setJobTypeFilter('All', this)" class="job-tab px-4 py-2 rounded-xl text-sm font-bold bg-tealbrand text-white shadow-sm transition-all">All</button>
+                <button onclick="setJobTypeFilter('Full-Time', this)" class="job-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:text-navy border border-slate-200 transition-all">Full-Time</button>
+                <button onclick="setJobTypeFilter('Locum/Visiting', this)" class="job-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:text-navy border border-slate-200 transition-all">Locum/Visiting</button>
+                <button onclick="setJobTypeFilter('Consultant', this)" class="job-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:text-navy border border-slate-200 transition-all">Consultant</button>
+                <button onclick="setJobTypeFilter('Resident', this)" class="job-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:text-navy border border-slate-200 transition-all">Resident</button>
+            </div>
+
+            <!-- Job Cards Grid (Rendered by JS) -->
+            <div id="jobsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Empty State (shown if no jobs match) -->
+            <div id="emptyJobsState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200/80">
+                <div class="w-16 h-16 rounded-full bg-tealbrand/10 text-tealbrand flex items-center justify-center text-2xl mx-auto mb-4">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3 class="text-xl font-bold text-navy">No matching jobs found</h3>
+                <p class="text-slate-500 text-sm mt-1 mb-5">Try adjusting your specialty keyword, city, or job type filter.</p>
+                <button onclick="clearAllFilters()" class="px-6 py-2.5 rounded-xl bg-tealbrand text-white font-bold text-sm hover:bg-tealbrand-dark transition-colors">
+                    Show All Jobs
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ADVERTISEMENT & SPONSORED SHOWCASE ==================== -->
+    <section id="advertisements" class="py-16 sm:py-20 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-star text-amber-500"></i>
+                        <span>Sponsored &bull; Featured Institutions</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
+                        Featured Hospitals, Medical Colleges &amp; Partners
+                    </h2>
+                    <p class="text-slate-600 mt-2.5 text-sm sm:text-base leading-relaxed">
+                        Discover premier walk-in recruitment drives, NMC-approved faculty openings, fellowship admissions, diagnostic partnerships, and national CME summits across India.
+                    </p>
+                </div>
+                <button onclick="openAdvertiseModal()" class="self-start lg:self-auto px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-bullhorn text-aqua-mid"></i>
+                    <span>Advertise With Us</span>
+                </button>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-2 mb-8">
+                <button onclick="setAdCategoryFilter('All', this)" class="ad-tab px-4 py-2 rounded-xl text-sm font-bold bg-tealbrand text-white shadow-sm transition-all">All</button>
+                <button onclick="setAdCategoryFilter('Hospitals', this)" class="ad-tab px-4 py-2 rounded-xl text-sm font-semibold bg-[#F8FAFC] text-slate-600 hover:text-navy border border-slate-200 transition-all">Hospitals</button>
+                <button onclick="setAdCategoryFilter('Medical Colleges', this)" class="ad-tab px-4 py-2 rounded-xl text-sm font-semibold bg-[#F8FAFC] text-slate-600 hover:text-navy border border-slate-200 transition-all">Medical Colleges</button>
+                <button onclick="setAdCategoryFilter('Diagnostic & Pharma', this)" class="ad-tab px-4 py-2 rounded-xl text-sm font-semibold bg-[#F8FAFC] text-slate-600 hover:text-navy border border-slate-200 transition-all">Diagnostic &amp; Pharma</button>
+                <button onclick="setAdCategoryFilter('Conferences & CME', this)" class="ad-tab px-4 py-2 rounded-xl text-sm font-semibold bg-[#F8FAFC] text-slate-600 hover:text-navy border border-slate-200 transition-all">Conferences &amp; CME</button>
+            </div>
+
+            <!-- Spotlight Full-Width Banner Ad -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-navy via-[#124563] to-tealbrand p-6 sm:p-8 lg:p-10 text-white shadow-glass mb-10">
+                <!-- Decorative subtle circles & plus -->
+                <div class="pointer-events-none absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/10 blur-2xl"></div>
+                <div class="pointer-events-none absolute right-10 bottom-4 text-white/10 text-8xl font-light select-none">+</div>
+
+                <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-full bg-amber-400 text-navy text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+                                <i class="fa-solid fa-crown mr-1"></i> Spotlight Ad &bull; Sponsored
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-white/15 text-aqua-soft text-xs font-bold border border-white/20">
+                                Mega Walk-in Drive
+                            </span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                            Apex Institute of Medical Sciences &amp; Research
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-100/90 leading-relaxed max-w-2xl">
+                            Walk-in Drive for Senior Consultants, HODs &amp; Medical Faculty &mdash; <strong>120+ Positions Across 18 Departments</strong> at our upcoming 800-bed multi-speciality campuses in <strong>Jaipur &amp; Delhi NCR</strong>.
+                        </p>
+                        <div class="flex flex-wrap gap-2.5 pt-1">
+                            <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold">
+                                <i class="fa-regular fa-calendar text-aqua-soft mr-1.5"></i> 28–30 Dec 2026
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold">
+                                <i class="fa-solid fa-indian-rupee-sign text-aqua-soft mr-1.5"></i> Up to ₹5.5L / mo
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold">
+                                <i class="fa-solid fa-house-medical text-aqua-soft mr-1.5"></i> Campus Accommodation
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-end gap-3">
+                        <button onclick="openAdDetailModal(0)" class="px-7 py-3.5 rounded-xl bg-white hover:bg-aqua-soft text-navy font-extrabold text-sm shadow-lg transition-all text-center">
+                            View Drive Details <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                        <button onclick="openAdvertiseModal('Homepage Spotlight Banner')" class="px-7 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs transition-all text-center">
+                            Book This Spotlight Slot
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sponsored Advertisement Cards Grid -->
+            <div id="adsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12"></div>
+
+            <!-- Promote Your Institution Call-to-Action Strip -->
+            <div class="rounded-3xl bg-gradient-to-r from-[#0A1E36] via-navy to-[#006664] p-7 sm:p-10 text-white shadow-glass">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-aqua-soft text-[11px] font-bold uppercase tracking-wider">
+                            Promote Your Institution
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                            Reach 50,000+ Verified Doctors Across India
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-200 max-w-2xl">
+                            Whether you are a Hospital, Medical College, Nursing Home, Diagnostic Lab, or Pharma brand—spotlight your recruitment drives, faculty vacancies, admissions, or launches on DrJobHub.co.in.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 flex flex-col gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 text-xs sm:text-sm font-semibold">
+                            <div class="flex items-center gap-2.5 text-aqua-soft">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span class="text-white">Homepage Banner Spotlight</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-aqua-soft">
+                                <i class="fa-solid fa-bullseye"></i>
+                                <span class="text-white">Specialty &amp; City Targeted Reach</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-aqua-soft">
+                                <i class="fa-solid fa-ranking-star"></i>
+                                <span class="text-white">Priority Featured Card Listing</span>
+                            </div>
+                        </div>
+                        <button onclick="openAdvertiseModal()" class="w-full sm:w-auto self-start px-7 py-3.5 rounded-xl bg-tealbrand hover:bg-tealbrand-light text-white font-bold text-sm shadow-lg transition-all">
+                            <i class="fa-solid fa-bullhorn mr-2"></i> Book Ad Space
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SUBSCRIPTION PLANS SECTION ==================== -->
+    <section id="subscription" class="py-16 sm:py-24 bg-[#F4F9FA] border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-tealbrand/30 shadow-sm mb-4">
+                    <span class="w-2 h-2 rounded-full bg-tealbrand"></span>
+                    <span class="text-xs font-bold tracking-wider text-tealbrand uppercase">Subscription Plans &bull; Transparent Pricing</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
+                    Flexible Plans for Doctors, Hospitals &amp; Medical Colleges
+                </h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+                    Choose the right plan to accelerate your medical career or scale verified healthcare recruitment across India.
+                </p>
+
+                <!-- Monthly / Annual Billing Toggle -->
+                <div class="mt-8 inline-flex items-center gap-1 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                    <button id="billMonthlyBtn" type="button" onclick="setBillingCycle('monthly')" class="px-5 py-2 rounded-xl text-sm font-bold bg-tealbrand text-white shadow-sm transition-all">
+                        Monthly
+                    </button>
+                    <button id="billAnnualBtn" type="button" onclick="setBillingCycle('annual')" class="px-5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-navy transition-all inline-flex items-center gap-2">
+                        <span>Annual</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-extrabold uppercase">Save 20%</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4-Column Pricing Grid (Rendered by JS for live billing updates) -->
+            <div id="pricingGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"></div>
+
+            <!-- Trust & Comparison Strip -->
+            <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm font-semibold text-slate-600">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left text-tealbrand"></i>
+                    <span>Cancel anytime</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-file-invoice text-tealbrand"></i>
+                    <span>GST Invoice included</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-tealbrand"></i>
+                    <span>Secure UPI / Card payments</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS / DUAL VALUE SECTION ==================== -->
+    <section id="how-it-works" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-tealbrand">Seamless Connections</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">Built for Both Doctors & Hospitals</h2>
+                <p class="text-slate-600 mt-3 text-base">Streamlining medical recruitment across India with verified credentials and direct communication.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="for-hospitals">
+                <!-- Card 1: For Doctors -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F0FAFB] to-white border border-tealbrand/20 p-8 sm:p-10 shadow-glass">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-tealbrand/10 text-tealbrand text-xs font-bold mb-6">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <span>For Doctors & Specialists</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-navy mb-4">Advance Your Medical Career Effortlessly</h3>
+                    <ul class="space-y-4 mb-8 text-slate-600 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-tealbrand mt-1"></i>
+                            <span><strong class="text-navy">Create Verified Profile:</strong> Showcase NMC/SMC registration, degrees, and clinical experience securely.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-tealbrand mt-1"></i>
+                            <span><strong class="text-navy">Get Matched Directly:</strong> Connect directly with Medical Directors and HR Heads—no middlemen.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-tealbrand mt-1"></i>
+                            <span><strong class="text-navy">0% Commission:</strong> Completely free for doctors with transparent salary ranges upfront.</span>
+                        </li>
+                    </ul>
+                    <button onclick="openAuthModal('register', 'doctor')" class="px-7 py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm shadow-md transition-all">
+                        Create Free Profile <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <!-- Card 2: For Hospitals & Clinics -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-navy-light text-white p-8 sm:p-10 shadow-glass">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-aqua-soft text-xs font-bold mb-6">
+                        <i class="fa-solid fa-hospital"></i>
+                        <span>For Hospitals & Clinics</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold mb-4">Hire Pre-Screened Doctors Faster</h3>
+                    <ul class="space-y-4 mb-8 text-slate-200 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-aqua-soft mt-1"></i>
+                            <span><strong class="text-white">Post Verified Vacancies:</strong> Publish full-time, consultant, or locum roles in under 2 minutes.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-aqua-soft mt-1"></i>
+                            <span><strong class="text-white">Access Pre-Screened Doctors:</strong> Browse 50,000+ KYC-verified MBBS, MD, MS, DM, and MCh profiles.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-aqua-soft mt-1"></i>
+                            <span><strong class="text-white">Faster Hiring Turnaround:</strong> Reduce department vacancy downtime by up to 60%.</span>
+                        </li>
+                    </ul>
+                    <button onclick="openAuthModal('register', 'hospital')" class="px-7 py-3.5 rounded-xl bg-tealbrand hover:bg-tealbrand-light text-white font-bold text-sm shadow-md transition-all">
+                        Post a Job <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRUSTED BY LEADING HOSPITALS STRIP ==================== -->
+    <section class="py-12 bg-[#F8FAFC] border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-7">Trusted by Leading Hospitals & Healthcare Chains Across India</p>
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+                <div class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-navy font-extrabold text-sm sm:text-base tracking-tight shadow-sm">Apollo Hospitals</div>
+                <div class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-navy font-extrabold text-sm sm:text-base tracking-tight shadow-sm">Fortis Healthcare</div>
+                <div class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-navy font-extrabold text-sm sm:text-base tracking-tight shadow-sm">Max Healthcare</div>
+                <div class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-navy font-extrabold text-sm sm:text-base tracking-tight shadow-sm">Manipal Hospitals</div>
+                <div class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-navy font-extrabold text-sm sm:text-base tracking-tight shadow-sm">Medanta</div>
+                <div class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-navy font-extrabold text-sm sm:text-base tracking-tight shadow-sm">Narayana Health</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="footer" class="bg-navy text-slate-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand Col -->
+                <div class="space-y-4">
+                    <div class="inline-block bg-white rounded-2xl px-4 py-2.5 shadow-md">
+                        <img src="DrHubJob.co.in Logo.jpeg" alt="DrJobHub.co.in Logo" class="h-11 w-auto object-contain mix-blend-multiply">
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Connecting Doctors with Hospitals. Creating Better Healthcare Opportunities across India through verified and transparent recruitment.
+                    </p>
+                    <div class="flex gap-3 pt-1">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-tealbrand flex items-center justify-center text-white transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-tealbrand flex items-center justify-center text-white transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-tealbrand flex items-center justify-center text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-aqua-mid transition-colors">Home</a></li>
+                        <li><a href="#jobs" class="hover:text-aqua-mid transition-colors">Find Jobs</a></li>
+                        <li><a href="#for-hospitals" class="hover:text-aqua-mid transition-colors">For Hospitals</a></li>
+                        <li><a href="#subscription" class="hover:text-aqua-mid transition-colors">Subscription</a></li>
+                        <li><a href="#how-it-works" class="hover:text-aqua-mid transition-colors">About Us</a></li>
+                        <li><a href="#footer" class="hover:text-aqua-mid transition-colors">Contact Us</a></li>
+                        <li>
+                            <button onclick="openAdminLoginModal()" class="hover:text-aqua-mid transition-colors inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved text-aqua-mid text-xs"></i>
+                                <span>Admin Portal</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Top Specialties -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Top Specialties</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="quickFilterSpecialty('Cardiology')" class="hover:text-aqua-mid transition-colors">Cardiology Jobs</button></li>
+                        <li><button onclick="quickFilterSpecialty('Orthopedics')" class="hover:text-aqua-mid transition-colors">Orthopedic Surgeons</button></li>
+                        <li><button onclick="quickFilterSpecialty('Pediatrics')" class="hover:text-aqua-mid transition-colors">Pediatric Consultants</button></li>
+                        <li><button onclick="quickFilterSpecialty('Radiology')" class="hover:text-aqua-mid transition-colors">Radiology Specialists</button></li>
+                        <li><button onclick="quickFilterSpecialty('ICU Specialist')" class="hover:text-aqua-mid transition-colors">ICU Intensivists</button></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-aqua-mid"></i>
+                            <a href="mailto:support@drjobhub.co.in" class="hover:text-white transition-colors">support@drjobhub.co.in</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-aqua-mid"></i>
+                            <span>India</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-aqua-mid"></i>
+                            <span>Mon – Sat, 9:00 AM – 7:00 PM IST</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 DrJobHub.co.in. All rights reserved.</p>
+                <div class="flex gap-5">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== LOGIN / REGISTER MODAL ==================== -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 sm:p-8 relative">
+            <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <h3 id="authModalTitle" class="text-2xl font-extrabold text-navy">Welcome to DrJobHub</h3>
+                <p id="authModalSubtitle" class="text-sm text-slate-500 mt-1">Sign in to access verified opportunities</p>
+            </div>
+
+            <!-- Role Switcher -->
+            <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-6">
+                <button id="roleDoctorBtn" type="button" onclick="setAuthRole('doctor')" class="py-2 rounded-lg text-sm font-bold bg-white text-tealbrand shadow-sm transition-all">
+                    <i class="fa-solid fa-user-doctor mr-1.5"></i> I'm a Doctor
+                </button>
+                <button id="roleHospitalBtn" type="button" onclick="setAuthRole('hospital')" class="py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy transition-all">
+                    <i class="fa-solid fa-hospital mr-1.5"></i> I'm a Hospital
+                </button>
+            </div>
+
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div id="nameFieldGroup" class="hidden">
+                    <label class="block text-xs font-bold text-navy mb-1">Full Name / Hospital Name</label>
+                    <input type="text" placeholder="e.g. Dr. Rajesh Verma" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/15">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-navy mb-1">Email Address</label>
+                    <input type="email" required placeholder="doctor@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/15">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-navy mb-1">Password</label>
+                    <input type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/15">
+                </div>
+                <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-sm shadow-md transition-all">
+                    Continue
+                </button>
+            </form>
+
+            <p class="text-center text-xs text-slate-500 mt-5">
+                <span id="authSwitchText">Don't have an account?</span>
+                <button type="button" onclick="toggleAuthMode()" id="authSwitchBtn" class="font-bold text-tealbrand hover:underline ml-1">Register</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== QUICK APPLY MODAL ==================== -->
+    <div id="applyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg p-6 sm:p-8 relative">
+            <button onclick="closeApplyModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-tealbrand/10 text-tealbrand text-xs font-bold mb-3">Quick Application</span>
+            <h3 id="applyJobTitle" class="text-xl sm:text-2xl font-extrabold text-navy">Senior Cardiologist</h3>
+            <p id="applyHospitalName" class="text-sm text-slate-500 mb-6">Apollo Hospitals &bull; Bengaluru</p>
+
+            <form onsubmit="handleApplySubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-navy mb-1">Full Name</label>
+                        <input type="text" required placeholder="Dr. Your Name" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-navy mb-1">Phone Number</label>
+                        <input type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-navy mb-1">Medical Registration No. (NMC / SMC)</label>
+                    <input type="text" required placeholder="e.g. DMC-12345 / RMC-67890" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-navy mb-1">Brief Note / Availability</label>
+                    <textarea rows="3" placeholder="Share your experience or preferred interview time..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-sm shadow-md transition-all">
+                    Submit Application <i class="fa-solid fa-paper-plane ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== AD DETAILS / ENQUIRY MODAL ==================== -->
+    <div id="adDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeAdDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-bold uppercase">
+                    <i class="fa-solid fa-star mr-1"></i> Sponsored
+                </span>
+                <span id="adDetailRibbon" class="px-2.5 py-1 rounded-full bg-tealbrand/10 text-tealbrand text-[11px] font-bold">
+                    Walk-in Drive
+                </span>
+            </div>
+
+            <h3 id="adDetailTitle" class="text-xl sm:text-2xl font-extrabold text-navy leading-snug">Institution Name</h3>
+            <p id="adDetailLocation" class="text-sm text-slate-500 mt-1 mb-4">City, State</p>
+            <p id="adDetailDesc" class="text-sm text-slate-600 leading-relaxed mb-4"></p>
+
+            <div id="adDetailHighlights" class="flex flex-wrap gap-2 mb-6"></div>
+
+            <form onsubmit="handleAdEnquirySubmit(event)" class="space-y-3.5 pt-4 border-t border-slate-100">
+                <div class="text-xs font-bold uppercase tracking-wider text-navy">Quick Response / Enquiry</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" required placeholder="Your Name / Dr. Name" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand">
+                    <input type="tel" required placeholder="Phone (+91)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand">
+                </div>
+                <input type="email" required placeholder="Email Address" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand">
+                <textarea rows="2" placeholder="Optional note or specialty interest..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand resize-none"></textarea>
+                <button type="submit" class="w-full py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-sm shadow-md transition-all">
+                    Send Enquiry <i class="fa-solid fa-paper-plane ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADVERTISE WITH US MODAL ==================== -->
+    <div id="advertiseModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeAdvertiseModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tealbrand/10 text-tealbrand text-xs font-bold mb-3">
+                <i class="fa-solid fa-bullhorn"></i> Partner With DrJobHub
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-navy">Advertise Your Institution</h3>
+            <p class="text-sm text-slate-500 mt-1 mb-5">Showcase your vacancies, admissions, or events to 50,000+ verified doctors.</p>
+
+            <form onsubmit="handleAdvertiseSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-navy mb-1">Institution Type</label>
+                        <select id="adInstType" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand bg-white">
+                            <option value="Hospital">Hospital</option>
+                            <option value="Medical College">Medical College</option>
+                            <option value="Diagnostic Center">Diagnostic Center</option>
+                            <option value="Pharma / Device">Pharma / Device</option>
+                            <option value="Conference / CME">Conference / CME</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-navy mb-1">Campaign Duration</label>
+                        <select id="adDuration" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand bg-white">
+                            <option value="7 Days">7 Days</option>
+                            <option value="30 Days" selected>30 Days</option>
+                            <option value="Quarterly">Quarterly (90 Days)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-navy mb-1">Ad Package</label>
+                    <select id="adPackageSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand bg-white">
+                        <option value="Homepage Spotlight Banner">Homepage Spotlight Banner</option>
+                        <option value="Featured Card Listing">Featured Card Listing</option>
+                        <option value="Combined Growth Pack">Combined Growth Pack (Best Value)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-navy mb-1">Institution / Brand Name</label>
+                    <input type="text" required placeholder="e.g. City Care Medical College & Hospital" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-navy mb-1">Contact Email</label>
+                        <input type="email" required placeholder="hr@institution.org" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-navy mb-1">Contact Phone</label>
+                        <input type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-navy mb-1">Message / Campaign Details</label>
+                    <textarea rows="3" placeholder="Tell us about your recruitment drive, course admissions, or launch dates..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-sm shadow-md transition-all">
+                    Submit Advertisement Request <i class="fa-solid fa-paper-plane ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== SUBSCRIPTION CHECKOUT / ENQUIRY MODAL ==================== -->
+    <div id="subscriptionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeSubscriptionModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tealbrand/10 text-tealbrand text-xs font-bold mb-3">
+                <i class="fa-solid fa-crown"></i> Subscription Plan
+            </span>
+            <h3 id="subModalPlanName" class="text-2xl font-extrabold text-navy">Pro Doctor</h3>
+            <div class="mt-2 p-3.5 rounded-2xl bg-[#F0FAFB] border border-tealbrand/20 flex items-center justify-between">
+                <div>
+                    <div class="text-xs font-semibold text-slate-500">Billing Cycle</div>
+                    <div id="subModalCycle" class="text-sm font-bold text-navy capitalize">Monthly Billing</div>
+                </div>
+                <div class="text-right">
+                    <div id="subModalPrice" class="text-xl font-extrabold text-tealbrand">₹499</div>
+                    <div id="subModalPeriod" class="text-[11px] font-medium text-slate-500">per month</div>
+                </div>
+            </div>
+
+            <form onsubmit="handleSubscriptionSubmit(event)" class="space-y-3.5 mt-5">
+                <div>
+                    <label class="block text-xs font-bold text-navy mb-1">Full Name / Institution Name</label>
+                    <input type="text" required placeholder="e.g. Dr. Ananya Sharma / City Hospital" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/15">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-navy mb-1">Email Address</label>
+                        <input type="email" required placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/15">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-navy mb-1">Phone Number</label>
+                        <input type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/15">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-navy mb-1">GSTIN (Optional for Invoice)</label>
+                    <input type="text" placeholder="22AAAAA0000A1Z5" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/15">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-sm shadow-md transition-all">
+                    Confirm &amp; Proceed <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-dark/75 backdrop-blur-md">
+        <div class="relative w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-gradient-to-br from-[#0A1E36] via-navy to-[#0C4454] text-white">
+            <!-- Subtle decorative glow -->
+            <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-tealbrand/30 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-aqua-mid/20 blur-3xl"></div>
+
+            <div class="relative p-6 sm:p-8">
+                <button onclick="closeAdminLoginModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <!-- Shield Badge & Header -->
+                <div class="text-center mb-6">
+                    <div class="inline-block bg-white rounded-2xl px-5 py-2.5 shadow-lg mb-4">
+                        <img src="DrHubJob.co.in Logo.jpeg" alt="DrJobHub.co.in Logo" class="h-12 w-auto object-contain mix-blend-multiply mx-auto">
+                    </div>
+                    <h3 class="text-2xl font-extrabold tracking-tight">DrJobHub Admin Portal</h3>
+                    <p class="text-xs text-slate-300 mt-1">Authorized personnel only &bull; Encrypted session</p>
+                </div>
+
+                <!-- Demo Credentials Hint Box -->
+                <div class="mb-5 p-3 rounded-2xl bg-white/10 border border-aqua-mid/30 text-xs flex items-center justify-between gap-2">
+                    <div class="leading-relaxed">
+                        <div class="font-bold text-aqua-soft"><i class="fa-solid fa-circle-info mr-1"></i> Demo Credentials</div>
+                        <div class="text-slate-200 mt-0.5">Email: <code class="text-white font-bold">admin@drjobhub.co.in</code></div>
+                        <div class="text-slate-200">Pass: <code class="text-white font-bold">Admin@123</code></div>
+                    </div>
+                    <button type="button" onclick="fillDemoAdminCreds()" class="px-3 py-1.5 rounded-xl bg-tealbrand hover:bg-tealbrand-light text-white font-bold text-[11px] shrink-0 transition-colors">
+                        Auto-Fill
+                    </button>
+                </div>
+
+                <!-- Admin Login Form -->
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-200 mb-1.5">Admin Email</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user-shield absolute left-3.5 top-1/2 -translate-y-1/2 text-aqua-mid text-sm"></i>
+                            <input id="adminEmailInput" type="email" required placeholder="admin@drjobhub.co.in" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-aqua-mid focus:ring-2 focus:ring-aqua-mid/25">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-200 mb-1.5">Password</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-aqua-mid text-sm"></i>
+                            <input id="adminPasswordInput" type="password" required placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-aqua-mid focus:ring-2 focus:ring-aqua-mid/25">
+                            <button type="button" onclick="toggleAdminPasswordVisibility()" aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-white transition-colors">
+                                <i id="adminPwdEyeIcon" class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-200 mb-1.5">Security PIN / 2FA Code <span class="text-slate-400 font-normal">(Optional)</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-aqua-mid text-sm"></i>
+                            <input id="adminPinInput" type="text" maxlength="6" placeholder="e.g. 2026" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-aqua-mid focus:ring-2 focus:ring-aqua-mid/25 tracking-widest">
+                        </div>
+                    </div>
+
+                    <div id="adminLoginError" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-semibold">
+                        <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Invalid admin credentials. Please check and try again.
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-light text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Sign In to Dashboard</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN DASHBOARD OVERLAY ==================== -->
+    <div id="adminDashboardOverlay" class="hidden fixed inset-0 z-[60] bg-[#F4F9FA] flex flex-col overflow-hidden">
+        <!-- Top Admin Header -->
+        <header class="bg-navy text-white px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 shadow-md shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="bg-white rounded-xl px-2.5 py-1 shadow-sm flex items-center">
+                    <img src="DrHubJob.co.in Logo.jpeg" alt="DrJobHub.co.in Logo" class="h-8 w-auto object-contain mix-blend-multiply">
+                </div>
+                <div class="leading-tight hidden sm:block">
+                    <div class="font-extrabold text-sm tracking-tight text-white">Admin Console</div>
+                    <div class="text-[10px] text-slate-300 font-medium">Platform Management</div>
+                </div>
+            </div>
+
+            <!-- Quick Search -->
+            <div class="hidden md:flex items-center bg-white/10 border border-white/15 rounded-xl px-3.5 py-1.5 w-72 focus-within:bg-white/15 transition-colors">
+                <i class="fa-solid fa-magnifying-glass text-aqua-mid text-xs mr-2.5"></i>
+                <input id="adminQuickSearch" type="text" oninput="renderAdminActiveTab()" placeholder="Search jobs, ads, hospitals..." class="bg-transparent text-xs text-white placeholder-slate-300 focus:outline-none w-full">
+            </div>
+
+            <!-- Admin Profile & Logout -->
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-2.5 px-3 py-1 rounded-xl bg-white/10 border border-white/15">
+                    <div class="w-7 h-7 rounded-full bg-aqua-mid text-navy font-extrabold text-xs flex items-center justify-center">SA</div>
+                    <div class="text-left leading-tight">
+                        <div class="text-xs font-bold">Super Admin</div>
+                        <div class="text-[10px] text-aqua-soft">admin@drjobhub.co.in</div>
+                    </div>
+                </div>
+                <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-100 hover:text-white border border-rose-400/30 text-xs font-bold transition-all inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Body Layout: Sidebar + Main Content -->
+        <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+            <!-- Sidebar / Responsive Horizontal Tabs -->
+            <aside class="bg-white border-b lg:border-b-0 lg:border-r border-slate-200 lg:w-64 p-3 lg:p-4 flex lg:flex-col gap-1.5 overflow-x-auto shrink-0">
+                <button onclick="switchAdminTab('overview', this)" class="admin-nav-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold bg-tealbrand text-white shadow-sm whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-chart-pie w-4"></i>
+                    <span>Overview</span>
+                </button>
+                <button onclick="switchAdminTab('jobs', this)" class="admin-nav-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-briefcase-medical w-4"></i>
+                    <span>Manage Jobs</span>
+                </button>
+                <button onclick="switchAdminTab('ads', this)" class="admin-nav-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-bullhorn w-4"></i>
+                    <span>Advertisements</span>
+                </button>
+                <button onclick="switchAdminTab('subscriptions', this)" class="admin-nav-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-crown w-4"></i>
+                    <span>Subscriptions</span>
+                </button>
+                <button onclick="switchAdminTab('directory', this)" class="admin-nav-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-hospital-user w-4"></i>
+                    <span>Doctors &amp; Hospitals</span>
+                </button>
+            </aside>
+
+            <!-- Scrollable Main Dashboard Area -->
+            <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+                <!-- KPI Summary Row -->
+                <div class="grid grid-cols-2 xl:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Verified Doctors</span>
+                            <div class="w-9 h-9 rounded-xl bg-tealbrand/10 text-tealbrand flex items-center justify-center">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-navy">50,000+</div>
+                        <div class="text-[11px] font-semibold text-emerald-600 mt-1"><i class="fa-solid fa-arrow-trend-up mr-1"></i>+4.2% this month</div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Hospitals &amp; Clinics</span>
+                            <div class="w-9 h-9 rounded-xl bg-aqua-deep/10 text-aqua-deep flex items-center justify-center">
+                                <i class="fa-solid fa-hospital"></i>
+                            </div>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-navy">1,200+</div>
+                        <div class="text-[11px] font-semibold text-emerald-600 mt-1"><i class="fa-solid fa-arrow-trend-up mr-1"></i>+18 newly verified</div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Active Ad Campaigns</span>
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                                <i class="fa-solid fa-bullhorn"></i>
+                            </div>
+                        </div>
+                        <div id="adminKpiAds" class="text-2xl sm:text-3xl font-extrabold text-navy">7</div>
+                        <div class="text-[11px] font-semibold text-amber-600 mt-1">Hospitals &amp; Colleges</div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Subscription Revenue</span>
+                            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+                            </div>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-navy">₹8.42L</div>
+                        <div class="text-[11px] font-semibold text-emerald-600 mt-1">Monthly recurring</div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Tab Content Container -->
+                <div id="adminTabContent" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-6"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none transition-all duration-300 toast-exit">
+        <div class="bg-navy text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-semibold border border-white/10">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-aqua-mid text-base"></i>
+            <span id="toastMessage">Saved to your bookmarks</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Realistic Hospital Job Data
+        const jobsData = [
+            {
+                id: 1,
+                title: "Senior Cardiologist",
+                hospital: "Apollo Hospitals",
+                location: "Bengaluru",
+                specialty: "Cardiology",
+                type: "Full-Time",
+                experience: "5–10 Years",
+                salary: "₹3.5L – ₹5.0L / mo",
+                posted: "2 days ago"
+            },
+            {
+                id: 2,
+                title: "Orthopedic Surgeon",
+                hospital: "Fortis Memorial",
+                location: "Gurugram",
+                specialty: "Orthopedics",
+                type: "Consultant",
+                experience: "4–8 Years",
+                salary: "₹32L – ₹45L / yr",
+                posted: "1 day ago"
+            },
+            {
+                id: 3,
+                title: "Pediatric Consultant",
+                hospital: "Manipal Hospital",
+                location: "Jaipur",
+                specialty: "Pediatrics",
+                type: "Full-Time",
+                experience: "3–7 Years",
+                salary: "₹1.8L – ₹2.8L / mo",
+                posted: "3 days ago"
+            },
+            {
+                id: 4,
+                title: "ICU Intensivist",
+                hospital: "Max Healthcare",
+                location: "Delhi",
+                specialty: "ICU Specialist",
+                type: "Locum/Visiting",
+                experience: "2–6 Years",
+                salary: "₹1.6L – ₹2.5L / mo",
+                posted: "5 hours ago"
+            },
+            {
+                id: 5,
+                title: "Consultant Radiologist",
+                hospital: "Medanta Hospital",
+                location: "Lucknow",
+                specialty: "Radiology",
+                type: "Consultant",
+                experience: "3–9 Years",
+                salary: "₹2.8L – ₹4.2L / mo",
+                posted: "4 days ago"
+            },
+            {
+                id: 6,
+                title: "General Physician",
+                hospital: "Kokilaben Hospital",
+                location: "Mumbai",
+                specialty: "General Physician",
+                type: "Resident",
+                experience: "1–4 Years",
+                salary: "₹12L – ₹18L / yr",
+                posted: "Just now"
+            }
+        ];
+
+        // State
+        let currentJobType = 'All';
+        let currentKeyword = '';
+        let currentLocation = '';
+        let savedJobIds = new Set();
+        let authMode = 'login';
+        let authRole = 'doctor';
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Render Jobs
+        function renderJobs() {
+            const grid = document.getElementById('jobsGrid');
+            const emptyState = document.getElementById('emptyJobsState');
+            const counter = document.getElementById('resultsCounter');
+            const resetBtn = document.getElementById('resetFiltersBtn');
+
+            const filtered = jobsData.filter(job => {
+                const matchesType = currentJobType === 'All' || job.type === currentJobType;
+                const matchesLoc = !currentLocation || job.location.toLowerCase().includes(currentLocation.toLowerCase());
+                const kw = currentKeyword.trim().toLowerCase();
+                const matchesKw = !kw ||
+                    job.title.toLowerCase().includes(kw) ||
+                    job.specialty.toLowerCase().includes(kw) ||
+                    job.hospital.toLowerCase().includes(kw);
+                return matchesType && matchesLoc && matchesKw;
+            });
+
+            // Toggle Reset button visibility
+            if (currentJobType !== 'All' || currentKeyword || currentLocation) {
+                resetBtn.classList.remove('hidden');
+            } else {
+                resetBtn.classList.add('hidden');
+            }
+
+            counter.textContent = `Showing ${filtered.length} verified ${filtered.length === 1 ? 'opportunity' : 'opportunities'} across India`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(job => {
+                const isSaved = savedJobIds.has(job.id);
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200/80 p-6 hover:border-tealbrand/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-4">
+                                <div>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tealbrand/10 text-tealbrand text-[11px] font-bold">
+                                        <i class="fa-solid fa-circle-check"></i> Verified Hospital
+                                    </span>
+                                    <h3 class="text-lg font-extrabold text-navy mt-2 leading-snug">${job.title}</h3>
+                                    <p class="text-sm font-semibold text-aqua-deep">${job.hospital}</p>
+                                </div>
+                                <button onclick="toggleBookmark(${job.id})" aria-label="Save job" class="w-9 h-9 rounded-xl border ${isSaved ? 'border-tealbrand bg-tealbrand/10 text-tealbrand' : 'border-slate-200 text-slate-400 hover:text-tealbrand'} flex items-center justify-center transition-colors shrink-0">
+                                    <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">
+                                    <i class="fa-solid fa-location-dot text-tealbrand mr-1"></i> ${job.location}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">
+                                    <i class="fa-solid fa-briefcase text-tealbrand mr-1"></i> ${job.experience}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-aqua-soft/60 text-navy text-xs font-bold">
+                                    ${job.type}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-sm sm:text-base font-extrabold text-navy">${job.salary}</div>
+                                <div class="text-[11px] text-slate-400 font-medium">Posted ${job.posted}</div>
+                            </div>
+                            <button onclick="openApplyModal(${job.id})" class="px-4 py-2.5 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-xs sm:text-sm shadow-sm transition-all shrink-0">
+                                Apply Now
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Filter Handlers
+        function handleHeroSearch(e) {
+            e.preventDefault();
+            currentKeyword = document.getElementById('searchKeyword').value;
+            currentLocation = document.getElementById('searchLocation').value;
+            renderJobs();
+            document.getElementById('jobs').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function quickFilterSpecialty(specialty) {
+            currentKeyword = specialty;
+            document.getElementById('searchKeyword').value = specialty;
+            renderJobs();
+            document.getElementById('jobs').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function setJobTypeFilter(type, btnEl) {
+            currentJobType = type;
+            document.querySelectorAll('.job-tab').forEach(tab => {
+                tab.classList.remove('bg-tealbrand', 'text-white', 'font-bold', 'shadow-sm');
+                tab.classList.add('bg-white', 'text-slate-600', 'font-semibold', 'border', 'border-slate-200');
+            });
+            btnEl.classList.add('bg-tealbrand', 'text-white', 'font-bold', 'shadow-sm');
+            btnEl.classList.remove('bg-white', 'text-slate-600', 'font-semibold', 'border', 'border-slate-200');
+            renderJobs();
+        }
+
+        function clearAllFilters() {
+            currentJobType = 'All';
+            currentKeyword = '';
+            currentLocation = '';
+            document.getElementById('searchKeyword').value = '';
+            document.getElementById('searchLocation').value = '';
+            const firstTab = document.querySelector('.job-tab');
+            if (firstTab) setJobTypeFilter('All', firstTab);
+            else renderJobs();
+        }
+
+        // Bookmark Toggle + Toast
+        function toggleBookmark(jobId) {
+            if (savedJobIds.has(jobId)) {
+                savedJobIds.delete(jobId);
+                showToast('Removed from saved jobs', 'fa-bookmark');
+            } else {
+                savedJobIds.add(jobId);
+                showToast('Job saved to your bookmarks!', 'fa-circle-check');
+            }
+            renderJobs();
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(message, iconClass = 'fa-circle-check') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').className = `fa-solid ${iconClass} text-aqua-mid text-base`;
+            toast.classList.remove('toast-exit');
+            toast.classList.add('toast-enter');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-exit');
+            }, 2600);
+        }
+
+        // Auth Modal Logic
+        function openAuthModal(mode = 'login', role = 'doctor') {
+            authMode = mode;
+            setAuthRole(role);
+            updateAuthModalUI();
+            document.getElementById('authModal').classList.remove('hidden');
+        }
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+        }
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'register' : 'login';
+            updateAuthModalUI();
+        }
+        function setAuthRole(role) {
+            authRole = role;
+            const docBtn = document.getElementById('roleDoctorBtn');
+            const hospBtn = document.getElementById('roleHospitalBtn');
+            if (role === 'doctor') {
+                docBtn.className = 'py-2 rounded-lg text-sm font-bold bg-white text-tealbrand shadow-sm transition-all';
+                hospBtn.className = 'py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy transition-all';
+            } else {
+                hospBtn.className = 'py-2 rounded-lg text-sm font-bold bg-white text-tealbrand shadow-sm transition-all';
+                docBtn.className = 'py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy transition-all';
+            }
+        }
+        function updateAuthModalUI() {
+            const title = document.getElementById('authModalTitle');
+            const subtitle = document.getElementById('authModalSubtitle');
+            const nameGroup = document.getElementById('nameFieldGroup');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const switchText = document.getElementById('authSwitchText');
+            const switchBtn = document.getElementById('authSwitchBtn');
+
+            if (authMode === 'login') {
+                title.textContent = 'Welcome Back';
+                subtitle.textContent = 'Sign in to access your DrJobHub account';
+                nameGroup.classList.add('hidden');
+                submitBtn.textContent = 'Login';
+                switchText.textContent = "Don't have an account?";
+                switchBtn.textContent = 'Register';
+            } else {
+                title.textContent = 'Create Your Account';
+                subtitle.textContent = 'Join India\'s #1 verified doctor job network';
+                nameGroup.classList.remove('hidden');
+                submitBtn.textContent = 'Create Free Account';
+                switchText.textContent = 'Already have an account?';
+                switchBtn.textContent = 'Login';
+            }
+        }
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            closeAuthModal();
+            showToast(`${authMode === 'login' ? 'Signed in' : 'Registered'} as ${authRole === 'doctor' ? 'Doctor' : 'Hospital'}!`);
+        }
+
+        // Apply Modal Logic
+        function openApplyModal(jobId) {
+            const job = jobsData.find(j => j.id === jobId);
+            if (!job) return;
+            document.getElementById('applyJobTitle').textContent = job.title;
+            document.getElementById('applyHospitalName').textContent = `${job.hospital} • ${job.location} • ${job.salary}`;
+            document.getElementById('applyModal').classList.remove('hidden');
+        }
+        function closeApplyModal() {
+            document.getElementById('applyModal').classList.add('hidden');
+        }
+        function handleApplySubmit(e) {
+            e.preventDefault();
+            closeApplyModal();
+            showToast('Application submitted successfully!', 'fa-paper-plane');
+        }
+
+        // Initial Render
+        renderJobs();
+
+        // ==================== SPONSORED ADS DATA & LOGIC ====================
+        const adsData = [
+            {
+                id: 0,
+                category: 'Hospitals',
+                ribbon: 'Mega Walk-in Drive',
+                institution: 'Apex Institute of Medical Sciences & Research',
+                location: 'Jaipur & Delhi NCR',
+                description: 'Walk-in Drive for Senior Consultants, HODs & Medical Faculty — 120+ Positions Across 18 Departments at our upcoming 800-bed multi-speciality campuses.',
+                highlights: ['28–30 Dec 2026', 'Salary up to ₹5.5L/mo', 'Campus Accommodation'],
+                icon: 'fa-hospital',
+                headerGrad: 'from-navy to-tealbrand',
+                ctaText: 'View Drive Details',
+                isSpotlight: true
+            },
+            {
+                id: 1,
+                category: 'Hospitals',
+                ribbon: 'Walk-in Drive',
+                institution: 'Fortis Care Super Speciality Hospital',
+                location: 'Jaipur, Rajasthan',
+                description: 'Expanding our 350-bed cardiac & critical care tower. Urgent openings for Interventional Cardiologists, Intensivists & Cardiac Anesthetists.',
+                highlights: ['Salary up to ₹4.5L/mo', 'NABH Accredited', 'Relocation Bonus'],
+                icon: 'fa-heart-pulse',
+                headerGrad: 'from-[#0F2B4C] to-[#1B81A3]',
+                ctaText: 'Enquire Now'
+            },
+            {
+                id: 2,
+                category: 'Hospitals',
+                ribbon: 'New Wing',
+                institution: 'Apollo MedCentre',
+                location: 'Bengaluru, Karnataka',
+                description: 'Launching our advanced Robotic Surgery Wing. Inviting applications from GI/Onco Surgeons and announcing 2027 Clinical Fellowship openings.',
+                highlights: ['Robotic Fellowship', '2027 Intake', 'Global Faculty'],
+                icon: 'fa-robot',
+                headerGrad: 'from-[#006664] to-[#00A3A1]',
+                ctaText: 'View Ad'
+            },
+            {
+                id: 3,
+                category: 'Medical Colleges',
+                ribbon: 'Hiring Faculty',
+                institution: 'Saraswati Medical College & Hospital',
+                location: 'Lucknow, Uttar Pradesh',
+                description: 'Inviting applications for Professor, Associate Professor & Assistant Professor roles across Anatomy, Medicine, Surgery, and PG/MD departments.',
+                highlights: ['NMC Approved', 'Accommodation Provided', 'Research Grants'],
+                icon: 'fa-graduation-cap',
+                headerGrad: 'from-[#1A3E68] to-[#0D7A7B]',
+                ctaText: 'Enquire Now'
+            },
+            {
+                id: 4,
+                category: 'Medical Colleges',
+                ribbon: 'Admissions Open',
+                institution: 'National Institute of Health Sciences',
+                location: 'Pune, Maharashtra',
+                description: 'Announcing 2027 Fellowship & CME programs in Critical Care, Diabetology, and Emergency Medicine designed for practicing physicians.',
+                highlights: ['2027 Fellowship', 'Hybrid Learning', 'CME Credits'],
+                icon: 'fa-book-medical',
+                headerGrad: 'from-[#0E5A75] to-[#007F7D]',
+                ctaText: 'Register'
+            },
+            {
+                id: 5,
+                category: 'Diagnostic & Pharma',
+                ribbon: 'Partner Offer',
+                institution: 'MetroLab Diagnostics',
+                location: 'Pan-India (40+ Cities)',
+                description: 'Partner franchise opportunities for doctors & clinics alongside full-time Consultant Pathologist and Senior Radiologist openings.',
+                highlights: ['Franchise Support', 'Consultant Roles', 'NABL Certified'],
+                icon: 'fa-microscope',
+                headerGrad: 'from-[#0F2B4C] to-[#007F7D]',
+                ctaText: 'Enquire Now'
+            },
+            {
+                id: 6,
+                category: 'Conferences & CME',
+                ribbon: 'Early Bird',
+                institution: 'IndiaMed Summit 2026',
+                location: 'New Delhi (Bharat Mandapam)',
+                description: 'National Cardiology & Critical Care Conclave featuring live case transmissions, hands-on ICU workshops, and 12 accredited CME credit hours.',
+                highlights: ['12 CME Credits', 'Early Bird 30% Off', 'Live Workshops'],
+                icon: 'fa-users-rectangle',
+                headerGrad: 'from-[#1B81A3] to-[#0F2B4C]',
+                ctaText: 'Register'
+            }
+        ];
+
+        let currentAdCategory = 'All';
+
+        function renderAds() {
+            const grid = document.getElementById('adsGrid');
+            if (!grid) return;
+
+            const filtered = adsData.filter(ad => !ad.isSpotlight && (currentAdCategory === 'All' || ad.category === currentAdCategory));
+
+            grid.innerHTML = filtered.map(ad => `
+                <article class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden hover:border-tealbrand/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <!-- Styled Visual Header Band -->
+                        <div class="relative bg-gradient-to-r ${ad.headerGrad} px-5 py-5 text-white">
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-navy text-[10px] font-extrabold uppercase tracking-wider">
+                                    Sponsored
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white text-[10px] font-bold border border-white/25">
+                                    ${ad.ribbon}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-solid ${ad.icon}"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-[11px] font-semibold text-aqua-soft uppercase tracking-wide">${ad.category}</div>
+                                    <div class="text-xs text-white/85 truncate"><i class="fa-solid fa-location-dot mr-1"></i>${ad.location}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-5">
+                            <h3 class="text-lg font-extrabold text-navy group-hover:text-tealbrand transition-colors leading-snug mb-2">
+                                ${ad.institution}
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                ${ad.description}
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${ad.highlights.map(h => `
+                                    <span class="px-2.5 py-1 rounded-lg bg-[#F0FAFB] border border-tealbrand/15 text-navy text-[11px] font-semibold">
+                                        ${h}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer Action -->
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-slate-400">Verified Partner</span>
+                        <button onclick="openAdDetailModal(${ad.id})" class="px-4 py-2 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-xs shadow-sm transition-all">
+                            ${ad.ctaText} <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function setAdCategoryFilter(category, btnEl) {
+            currentAdCategory = category;
+            document.querySelectorAll('.ad-tab').forEach(tab => {
+                tab.classList.remove('bg-tealbrand', 'text-white', 'font-bold', 'shadow-sm');
+                tab.classList.add('bg-[#F8FAFC]', 'text-slate-600', 'font-semibold', 'border', 'border-slate-200');
+            });
+            btnEl.classList.add('bg-tealbrand', 'text-white', 'font-bold', 'shadow-sm');
+            btnEl.classList.remove('bg-[#F8FAFC]', 'text-slate-600', 'font-semibold', 'border', 'border-slate-200');
+            renderAds();
+        }
+
+        function openAdDetailModal(adId) {
+            const ad = adsData.find(a => a.id === adId);
+            if (!ad) return;
+            document.getElementById('adDetailRibbon').textContent = ad.ribbon;
+            document.getElementById('adDetailTitle').textContent = ad.institution;
+            document.getElementById('adDetailLocation').textContent = `${ad.category} • ${ad.location}`;
+            document.getElementById('adDetailDesc').textContent = ad.description;
+            document.getElementById('adDetailHighlights').innerHTML = ad.highlights.map(h => `
+                <span class="px-3 py-1 rounded-full bg-tealbrand/10 text-tealbrand text-xs font-bold">${h}</span>
+            `).join('');
+            document.getElementById('adDetailModal').classList.remove('hidden');
+        }
+        function closeAdDetailModal() {
+            document.getElementById('adDetailModal').classList.add('hidden');
+        }
+        function handleAdEnquirySubmit(e) {
+            e.preventDefault();
+            closeAdDetailModal();
+            showToast('Enquiry sent to the institution!', 'fa-circle-check');
+        }
+
+        function openAdvertiseModal(defaultPackage = '') {
+            if (defaultPackage) {
+                const select = document.getElementById('adPackageSelect');
+                if (select) select.value = defaultPackage;
+            }
+            document.getElementById('advertiseModal').classList.remove('hidden');
+        }
+        function closeAdvertiseModal() {
+            document.getElementById('advertiseModal').classList.add('hidden');
+        }
+        function handleAdvertiseSubmit(e) {
+            e.preventDefault();
+            closeAdvertiseModal();
+            showToast('Ad booking request submitted! Our team will contact you shortly.', 'fa-bullhorn');
+        }
+
+        renderAds();
+
+        // ==================== SUBSCRIPTION PLANS DATA & LOGIC ====================
+        const subscriptionPlans = [
+            {
+                id: 'starter',
+                name: 'Starter',
+                audience: 'For individual doctors',
+                monthlyPrice: 0,
+                annualPrice: 0,
+                ctaText: 'Get Started Free',
+                popular: false,
+                icon: 'fa-user-doctor',
+                features: [
+                    'Verified doctor profile',
+                    'Browse & apply to 5 jobs/month',
+                    'Basic email job alerts',
+                    'Standard search visibility'
+                ]
+            },
+            {
+                id: 'pro-doctor',
+                name: 'Pro Doctor',
+                audience: 'For active specialists',
+                monthlyPrice: 499,
+                annualPrice: 399,
+                ctaText: 'Choose Plan',
+                popular: true,
+                icon: 'fa-stethoscope',
+                features: [
+                    'Unlimited job applications',
+                    'Priority recruiter visibility',
+                    'CME & conference discounts',
+                    'Direct hospital chat',
+                    'Medical resume builder'
+                ]
+            },
+            {
+                id: 'hospital-clinic',
+                name: 'Hospital & Clinic',
+                audience: 'For regular hiring',
+                monthlyPrice: 4999,
+                annualPrice: 3999,
+                ctaText: 'Choose Plan',
+                popular: false,
+                icon: 'fa-hospital',
+                features: [
+                    '10 active job posts',
+                    'Access 50,000+ verified doctors',
+                    'Featured job boosts',
+                    'Dedicated account manager',
+                    'Built-in applicant tracking'
+                ]
+            },
+            {
+                id: 'enterprise',
+                name: 'Enterprise / College',
+                audience: 'Hospital chains & advertisers',
+                monthlyPrice: 14999,
+                annualPrice: 11999,
+                ctaText: 'Contact Sales',
+                popular: false,
+                icon: 'fa-building-columns',
+                features: [
+                    'Unlimited job posts',
+                    'Homepage spotlight ad placement',
+                    'Bulk recruitment drives',
+                    'Custom branding & API access',
+                    'Priority 24/7 support'
+                ]
+            }
+        ];
+
+        let billingCycle = 'monthly';
+
+        function formatINR(amount) {
+            if (amount === 0) return '₹0';
+            return '₹' + amount.toLocaleString('en-IN');
+        }
+
+        function setBillingCycle(cycle) {
+            billingCycle = cycle;
+            const monthlyBtn = document.getElementById('billMonthlyBtn');
+            const annualBtn = document.getElementById('billAnnualBtn');
+
+            if (cycle === 'monthly') {
+                monthlyBtn.className = 'px-5 py-2 rounded-xl text-sm font-bold bg-tealbrand text-white shadow-sm transition-all';
+                annualBtn.className = 'px-5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-navy transition-all inline-flex items-center gap-2';
+            } else {
+                annualBtn.className = 'px-5 py-2 rounded-xl text-sm font-bold bg-tealbrand text-white shadow-sm transition-all inline-flex items-center gap-2';
+                monthlyBtn.className = 'px-5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-navy transition-all';
+            }
+            renderPricing();
+        }
+
+        function renderPricing() {
+            const grid = document.getElementById('pricingGrid');
+            if (!grid) return;
+
+            grid.innerHTML = subscriptionPlans.map(plan => {
+                const price = billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice;
+                const priceText = formatINR(price);
+                const periodText = price === 0 ? 'Forever Free' : (billingCycle === 'monthly' ? '/ month' : '/ month (billed annually)');
+
+                const cardClasses = plan.popular
+                    ? 'relative bg-white rounded-3xl border-2 border-tealbrand shadow-card-hover p-6 sm:p-7 flex flex-col justify-between lg:-translate-y-2 transition-all duration-300'
+                    : 'relative bg-white/95 rounded-3xl border border-slate-200/80 shadow-glass hover:border-tealbrand/40 hover:shadow-card-hover hover:-translate-y-1 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300';
+
+                const btnClasses = plan.popular
+                    ? 'w-full py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-sm shadow-md transition-all'
+                    : 'w-full py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm shadow-sm transition-all';
+
+                return `
+                    <article class="${cardClasses}">
+                        ${plan.popular ? `
+                            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-tealbrand text-white text-[10px] font-extrabold uppercase tracking-wider shadow-md whitespace-nowrap">
+                                <i class="fa-solid fa-star text-amber-300 mr-1"></i> Most Popular
+                            </div>
+                        ` : ''}
+
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-11 h-11 rounded-2xl ${plan.popular ? 'bg-tealbrand text-white' : 'bg-tealbrand/10 text-tealbrand'} flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid ${plan.icon}"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-extrabold text-navy leading-tight">${plan.name}</h3>
+                                    <p class="text-xs text-slate-500 font-medium">${plan.audience}</p>
+                                </div>
+                            </div>
+
+                            <div class="pb-5 mb-5 border-b border-slate-100">
+                                <div class="flex items-baseline gap-1.5">
+                                    <span class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">${priceText}</span>
+                                </div>
+                                <div class="text-xs font-medium text-slate-500 mt-1">${periodText}</div>
+                            </div>
+
+                            <ul class="space-y-3 mb-7 text-sm text-slate-600">
+                                ${plan.features.map(f => `
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-circle-check text-tealbrand mt-0.5 shrink-0"></i>
+                                        <span>${f}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <button onclick="openSubscriptionModal('${plan.id}')" class="${btnClasses}">
+                            ${plan.ctaText}
+                        </button>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function openSubscriptionModal(planId) {
+            const plan = subscriptionPlans.find(p => p.id === planId);
+            if (!plan) return;
+            const price = billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice;
+
+            document.getElementById('subModalPlanName').textContent = plan.name;
+            document.getElementById('subModalCycle').textContent = billingCycle === 'monthly' ? 'Monthly Billing' : 'Annual Billing (20% Off)';
+            document.getElementById('subModalPrice').textContent = formatINR(price);
+            document.getElementById('subModalPeriod').textContent = price === 0 ? 'Forever Free' : 'per month';
+            document.getElementById('subscriptionModal').classList.remove('hidden');
+        }
+
+        function closeSubscriptionModal() {
+            document.getElementById('subscriptionModal').classList.add('hidden');
+        }
+
+        function handleSubscriptionSubmit(e) {
+            e.preventDefault();
+            const planName = document.getElementById('subModalPlanName').textContent;
+            closeSubscriptionModal();
+            showToast(`Request received for ${planName}! Our team will activate your plan shortly.`, 'fa-crown');
+        }
+
+        renderPricing();
+
+        // ==================== ADMIN LOGIN & DASHBOARD LOGIC ====================
+        let adminActiveTab = 'overview';
+
+        // Stateful admin tables (cloned/derived from live data + sample admin records)
+        let adminJobs = jobsData.map(j => ({ ...j, status: 'Approved' }));
+        let adminAds = adsData.map(a => ({ ...a, status: a.isSpotlight ? 'Featured' : 'Active' }));
+        const adminSubscriptions = [
+            { id: 'SUB-101', entity: 'Apollo Hospitals', plan: 'Enterprise / College', cycle: 'Annual', amount: '₹11,999/mo', status: 'Active' },
+            { id: 'SUB-102', entity: 'Fortis Care Jaipur', plan: 'Hospital & Clinic', cycle: 'Monthly', amount: '₹4,999/mo', status: 'Active' },
+            { id: 'SUB-103', entity: 'Dr. Ananya Sharma', plan: 'Pro Doctor', cycle: 'Annual', amount: '₹399/mo', status: 'Active' },
+            { id: 'SUB-104', entity: 'Saraswati Medical College', plan: 'Enterprise / College', cycle: 'Monthly', amount: '₹14,999/mo', status: 'Pending Renewal' }
+        ];
+        const adminDirectory = [
+            { id: 'DIR-1', name: 'Dr. Rajesh Verma', role: 'Cardiologist (MD, DM)', city: 'Bengaluru', verified: true },
+            { id: 'DIR-2', name: 'Apollo Hospitals', role: 'Multi-Speciality Hospital', city: 'Bengaluru', verified: true },
+            { id: 'DIR-3', name: 'Dr. Sneha Kulkarni', role: 'Pediatrician (MBBS, MD)', city: 'Jaipur', verified: true },
+            { id: 'DIR-4', name: 'MetroLab Diagnostics', role: 'Diagnostic Partner', city: 'Delhi NCR', verified: false },
+            { id: 'DIR-5', name: 'Saraswati Medical College', role: 'Medical College (NMC)', city: 'Lucknow', verified: true }
+        ];
+
+        function openAdminLoginModal() {
+            document.getElementById('adminLoginError').classList.add('hidden');
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+        }
+        function closeAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+        function fillDemoAdminCreds() {
+            document.getElementById('adminEmailInput').value = 'admin@drjobhub.co.in';
+            document.getElementById('adminPasswordInput').value = 'Admin@123';
+            document.getElementById('adminPinInput').value = '2026';
+            document.getElementById('adminLoginError').classList.add('hidden');
+        }
+        function toggleAdminPasswordVisibility() {
+            const pwdInput = document.getElementById('adminPasswordInput');
+            const eyeIcon = document.getElementById('adminPwdEyeIcon');
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                eyeIcon.className = 'fa-regular fa-eye-slash';
+            } else {
+                pwdInput.type = 'password';
+                eyeIcon.className = 'fa-regular fa-eye';
+            }
+        }
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmailInput').value.trim().toLowerCase();
+            const pwd = document.getElementById('adminPasswordInput').value;
+            const errBox = document.getElementById('adminLoginError');
+
+            if (email === 'admin@drjobhub.co.in' && pwd === 'Admin@123') {
+                errBox.classList.add('hidden');
+                closeAdminLoginModal();
+                document.getElementById('adminDashboardOverlay').classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+                renderAdminActiveTab();
+                showToast('Welcome back, Super Admin!', 'fa-shield-halved');
+            } else {
+                errBox.classList.remove('hidden');
+                showToast('Invalid admin credentials', 'fa-triangle-exclamation');
+            }
+        }
+        function logoutAdmin() {
+            document.getElementById('adminDashboardOverlay').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            showToast('Logged out of Admin Portal', 'fa-right-from-bracket');
+        }
+
+        function switchAdminTab(tab, btnEl) {
+            adminActiveTab = tab;
+            document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+                btn.className = 'admin-nav-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-all';
+            });
+            btnEl.className = 'admin-nav-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold bg-tealbrand text-white shadow-sm whitespace-nowrap transition-all';
+            renderAdminActiveTab();
+        }
+
+        function renderAdminActiveTab() {
+            const container = document.getElementById('adminTabContent');
+            if (!container) return;
+            const q = (document.getElementById('adminQuickSearch')?.value || '').trim().toLowerCase();
+            const adKpi = document.getElementById('adminKpiAds');
+            if (adKpi) adKpi.textContent = adminAds.length;
+
+            if (adminActiveTab === 'overview') {
+                container.innerHTML = `
+                    <div class="flex items-center justify-between mb-5">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-navy">Platform Overview</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Recent activity &amp; quick approval queue across DrJobHub.co.in</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-4 space-y-3">
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-navy">Recent Platform Activity</div>
+                            <div class="flex items-start gap-3 text-sm bg-white p-3 rounded-xl border border-slate-100">
+                                <i class="fa-solid fa-hospital text-tealbrand mt-1"></i>
+                                <div><strong class="text-navy">Apollo Hospitals</strong> posted a new Senior Cardiologist opening in Bengaluru.</div>
+                            </div>
+                            <div class="flex items-start gap-3 text-sm bg-white p-3 rounded-xl border border-slate-100">
+                                <i class="fa-solid fa-bullhorn text-amber-500 mt-1"></i>
+                                <div><strong class="text-navy">Apex Institute of Medical Sciences</strong> spotlight ad is live until 30 Dec 2026.</div>
+                            </div>
+                            <div class="flex items-start gap-3 text-sm bg-white p-3 rounded-xl border border-slate-100">
+                                <i class="fa-solid fa-crown text-aqua-deep mt-1"></i>
+                                <div><strong class="text-navy">Saraswati Medical College</strong> upgraded to Enterprise / College plan.</div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-4 space-y-3">
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-navy">Quick Actions</div>
+                            <button onclick="switchAdminTab('jobs', document.querySelectorAll('.admin-nav-btn')[1])" class="w-full text-left flex items-center justify-between bg-white hover:border-tealbrand/40 p-3.5 rounded-xl border border-slate-200 transition-all">
+                                <span class="text-sm font-bold text-navy"><i class="fa-solid fa-briefcase-medical text-tealbrand mr-2"></i>Review ${adminJobs.length} Job Postings</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400"></i>
+                            </button>
+                            <button onclick="switchAdminTab('ads', document.querySelectorAll('.admin-nav-btn')[2])" class="w-full text-left flex items-center justify-between bg-white hover:border-tealbrand/40 p-3.5 rounded-xl border border-slate-200 transition-all">
+                                <span class="text-sm font-bold text-navy"><i class="fa-solid fa-bullhorn text-amber-500 mr-2"></i>Manage ${adminAds.length} Sponsored Ads</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400"></i>
+                            </button>
+                            <button onclick="switchAdminTab('directory', document.querySelectorAll('.admin-nav-btn')[4])" class="w-full text-left flex items-center justify-between bg-white hover:border-tealbrand/40 p-3.5 rounded-xl border border-slate-200 transition-all">
+                                <span class="text-sm font-bold text-navy"><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>Verify Doctors &amp; Hospitals</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (adminActiveTab === 'jobs') {
+                const rows = adminJobs.filter(j => !q || j.title.toLowerCase().includes(q) || j.hospital.toLowerCase().includes(q) || j.location.toLowerCase().includes(q));
+                container.innerHTML = `
+                    <div class="mb-4">
+                        <h3 class="text-xl font-extrabold text-navy">Manage Jobs</h3>
+                        <p class="text-xs text-slate-500">Approve, pause, or remove hospital job listings.</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="text-[11px] uppercase text-slate-500 bg-slate-50 border-y border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3">Role &amp; Hospital</th>
+                                    <th class="px-4 py-3">Location</th>
+                                    <th class="px-4 py-3">Type</th>
+                                    <th class="px-4 py-3">Status</th>
+                                    <th class="px-4 py-3 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${rows.map(j => `
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-4 py-3">
+                                            <div class="font-bold text-navy">${j.title}</div>
+                                            <div class="text-xs text-slate-500">${j.hospital}</div>
+                                        </td>
+                                        <td class="px-4 py-3 text-xs font-semibold text-slate-600">${j.location}</td>
+                                        <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-lg bg-aqua-soft/60 text-navy text-xs font-bold">${j.type}</span></td>
+                                        <td class="px-4 py-3">
+                                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${j.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${j.status}</span>
+                                        </td>
+                                        <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+                                            <button onclick="adminToggleJobStatus(${j.id})" class="px-2.5 py-1.5 rounded-lg bg-tealbrand/10 hover:bg-tealbrand hover:text-white text-tealbrand text-xs font-bold transition-colors">
+                                                ${j.status === 'Approved' ? 'Pause' : 'Approve'}
+                                            </button>
+                                            <button onclick="adminDeleteJob(${j.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-600 text-xs font-bold transition-colors">
+                                                Delete
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (adminActiveTab === 'ads') {
+                const rows = adminAds.filter(a => !q || a.institution.toLowerCase().includes(q) || a.category.toLowerCase().includes(q));
+                container.innerHTML = `
+                    <div class="mb-4">
+                        <h3 class="text-xl font-extrabold text-navy">Manage Advertisements</h3>
+                        <p class="text-xs text-slate-500">Approve, feature, or remove Hospital, Medical College &amp; Diagnostic ads.</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="text-[11px] uppercase text-slate-500 bg-slate-50 border-y border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3">Institution</th>
+                                    <th class="px-4 py-3">Category</th>
+                                    <th class="px-4 py-3">Status</th>
+                                    <th class="px-4 py-3 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${rows.map(a => `
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-4 py-3">
+                                            <div class="font-bold text-navy">${a.institution}</div>
+                                            <div class="text-xs text-slate-500">${a.location}</div>
+                                        </td>
+                                        <td class="px-4 py-3 text-xs font-semibold text-slate-600">${a.category}</td>
+                                        <td class="px-4 py-3">
+                                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${a.status === 'Featured' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${a.status}</span>
+                                        </td>
+                                        <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+                                            <button onclick="adminToggleAdFeature(${a.id})" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-500 hover:text-white text-amber-700 text-xs font-bold transition-colors">
+                                                ${a.status === 'Featured' ? 'Standard' : 'Feature'}
+                                            </button>
+                                            <button onclick="adminDeleteAd(${a.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-600 text-xs font-bold transition-colors">
+                                                Remove
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (adminActiveTab === 'subscriptions') {
+                container.innerHTML = `
+                    <div class="mb-4">
+                        <h3 class="text-xl font-extrabold text-navy">Active Subscriptions</h3>
+                        <p class="text-xs text-slate-500">Overview of active Hospital, College &amp; Doctor subscription plans.</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="text-[11px] uppercase text-slate-500 bg-slate-50 border-y border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3">ID</th>
+                                    <th class="px-4 py-3">Subscriber</th>
+                                    <th class="px-4 py-3">Plan</th>
+                                    <th class="px-4 py-3">Billing</th>
+                                    <th class="px-4 py-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${adminSubscriptions.map(s => `
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">${s.id}</td>
+                                        <td class="px-4 py-3 font-bold text-navy">${s.entity}</td>
+                                        <td class="px-4 py-3 text-xs font-semibold text-tealbrand">${s.plan}</td>
+                                        <td class="px-4 py-3 text-xs text-slate-600">${s.cycle} &bull; <strong class="text-navy">${s.amount}</strong></td>
+                                        <td class="px-4 py-3">
+                                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${s.status === 'Active' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${s.status}</span>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (adminActiveTab === 'directory') {
+                container.innerHTML = `
+                    <div class="mb-4">
+                        <h3 class="text-xl font-extrabold text-navy">Doctors &amp; Hospitals Directory</h3>
+                        <p class="text-xs text-slate-500">Toggle KYC verification status for registered doctors and institutions.</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="text-[11px] uppercase text-slate-500 bg-slate-50 border-y border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3">Name</th>
+                                    <th class="px-4 py-3">Role / Type</th>
+                                    <th class="px-4 py-3">City</th>
+                                    <th class="px-4 py-3 text-right">Verified Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${adminDirectory.map(d => `
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-4 py-3 font-bold text-navy">${d.name}</td>
+                                        <td class="px-4 py-3 text-xs font-semibold text-slate-600">${d.role}</td>
+                                        <td class="px-4 py-3 text-xs text-slate-600">${d.city}</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button onclick="adminToggleVerify('${d.id}')" class="px-3 py-1 rounded-full text-xs font-bold transition-all ${d.verified ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-slate-100 text-slate-600 hover:bg-tealbrand hover:text-white'}">
+                                                <i class="fa-solid ${d.verified ? 'fa-circle-check' : 'fa-clock'} mr-1"></i>
+                                                ${d.verified ? 'Verified' : 'Mark Verified'}
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+        }
+
+        function adminToggleJobStatus(jobId) {
+            const job = adminJobs.find(j => j.id === jobId);
+            if (!job) return;
+            job.status = job.status === 'Approved' ? 'Paused' : 'Approved';
+            renderAdminActiveTab();
+            showToast(`Job "${job.title}" marked as ${job.status}`);
+        }
+        function adminDeleteJob(jobId) {
+            adminJobs = adminJobs.filter(j => j.id !== jobId);
+            renderAdminActiveTab();
+            showToast('Job listing removed', 'fa-trash');
+        }
+        function adminToggleAdFeature(adId) {
+            const ad = adminAds.find(a => a.id === adId);
+            if (!ad) return;
+            ad.status = ad.status === 'Featured' ? 'Active' : 'Featured';
+            renderAdminActiveTab();
+            showToast(`Ad status updated to ${ad.status}`);
+        }
+        function adminDeleteAd(adId) {
+            adminAds = adminAds.filter(a => a.id !== adId);
+            renderAdminActiveTab();
+            showToast('Advertisement removed', 'fa-trash');
+        }
+        function adminToggleVerify(dirId) {
+            const entry = adminDirectory.find(d => d.id === dirId);
+            if (!entry) return;
+            entry.verified = !entry.verified;
+            renderAdminActiveTab();
+            showToast(`${entry.name} is now ${entry.verified ? 'Verified' : 'Unverified'}`);
+        }
+    </script>
+</body>
+</html>
