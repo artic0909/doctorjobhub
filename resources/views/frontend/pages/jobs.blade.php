@@ -108,7 +108,7 @@
 
                 <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                     <p class="text-sm font-semibold text-[#4a6385]">Showing <span class="font-bold text-[#0f2d59]">{{ count($allJobs) }}</span> verified hospital vacancies</p>
-                    <a href="{{ route('doctor.register') }}" class="text-xs font-bold text-[#0e8a4e] hover:underline">Get Email &amp; SMS alerts for matching jobs &rarr;</a>
+                    <button type="button" onclick="openAuthModal('register', 'doctor')" class="text-xs font-bold text-[#0e8a4e] hover:underline">Get Email &amp; SMS alerts for matching jobs &rarr;</button>
                 </div>
 
                 <div class="space-y-4">
@@ -131,9 +131,9 @@
                                 </div>
                             </div>
                             <div class="flex shrink-0 flex-row items-center justify-between gap-3 sm:flex-col sm:items-end">
-                                <a href="{{ route('doctor.register') }}" class="inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0e8a4e] to-[#0a6e3d] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:scale-[1.03]">
+                                <button type="button" onclick="openAuthModal('register', 'doctor')" class="inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0e8a4e] to-[#0a6e3d] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:scale-[1.03]">
                                     Apply Now &rarr;
-                                </a>
+                                </button>
                                 <span class="text-xs text-[#6e85a3]">Posted {{ $job['posted'] }}</span>
                             </div>
                         </article>

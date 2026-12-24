@@ -63,9 +63,9 @@
                     <li>&#10003; Apply for suitable hospital vacancies.</li>
                     <li>&#10003; Explore new career opportunities across India.</li>
                 </ul>
-                <a href="{{ route('doctor.register') }}" class="btn-sheen mt-6 inline-flex items-center rounded-lg bg-[#0e8a4e] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#0a6e3d]">
+                <button type="button" onclick="openAuthModal('register', 'doctor')" class="btn-sheen mt-6 inline-flex items-center rounded-lg bg-[#0e8a4e] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#0a6e3d]">
                     Register as Doctor &rarr;
-                </a>
+                </button>
             </div>
 
             <div class="rounded-2xl border border-[#d7e5f5] bg-gradient-to-b from-white to-[#eef5fc] p-6 shadow-xs">
@@ -78,9 +78,9 @@
                     <li>&#10003; Review doctor profiles and CVs.</li>
                     <li>&#10003; Manage applications and recruitment requirements.</li>
                 </ul>
-                <a href="{{ route('hospital.register') }}" class="btn-sheen mt-6 inline-flex items-center rounded-lg bg-[#0b5ed7] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#084298]">
+                <button type="button" onclick="openAuthModal('register', 'hospital')" class="btn-sheen mt-6 inline-flex items-center rounded-lg bg-[#0b5ed7] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#084298]">
                     Register Hospital &rarr;
-                </a>
+                </button>
             </div>
         </div>
 

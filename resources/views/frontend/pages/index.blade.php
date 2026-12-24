@@ -171,16 +171,16 @@
                     <button type="button" onclick="quickFilterSpecialty('ICU Specialist')" class="px-3 py-1 rounded-full bg-white/90 hover:bg-tealbrand hover:text-white text-xs font-semibold text-navy border border-slate-200/80 transition-all shadow-sm">ICU Specialist</button>
                 </div>
 
-                {{-- Dual Hero CTAs --}}
+                {{-- Dual Hero CTAs (Open Auth Modal directly) --}}
                 <div class="flex flex-wrap items-center gap-3 pt-2">
-                    <a href="{{ route('doctor.register') }}" class="px-6 py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center gap-2">
+                    <button type="button" onclick="openAuthModal('register', 'doctor')" class="px-6 py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center gap-2">
                         <i class="fa-solid fa-user-doctor"></i>
                         <span>Register as Doctor</span>
-                    </a>
-                    <a href="{{ route('hospital.register') }}" class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center gap-2">
+                    </button>
+                    <button type="button" onclick="openAuthModal('register', 'hospital')" class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center gap-2">
                         <i class="fa-solid fa-hospital"></i>
                         <span>Register Hospital</span>
-                    </a>
+                    </button>
                     <button type="button" onclick="openAdvertiseModal()" class="px-5 py-3 rounded-xl bg-white/95 hover:bg-white text-tealbrand border-2 border-tealbrand/30 hover:border-tealbrand font-bold text-sm shadow-sm transition-all inline-flex items-center gap-2">
                         <i class="fa-solid fa-bullhorn"></i>
                         <span>Advertise With Us</span>
@@ -506,9 +506,9 @@
                             <span><strong class="text-navy">0% Commission:</strong> Completely free for doctors with transparent salary ranges upfront.</span>
                         </li>
                     </ul>
-                    <a href="{{ route('doctor.register') }}" class="inline-flex items-center px-7 py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm shadow-md transition-all">
+                    <button type="button" onclick="openAuthModal('register', 'doctor')" class="inline-flex items-center px-7 py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm shadow-md transition-all">
                         Create Free Profile <i class="fa-solid fa-arrow-right ml-2"></i>
-                    </a>
+                    </button>
                 </div>
 
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-navy-light text-white p-8 sm:p-10 shadow-glass">
@@ -531,9 +531,9 @@
                             <span><strong class="text-white">Faster Hiring Turnaround:</strong> Reduce department vacancy downtime by up to 60%.</span>
                         </li>
                     </ul>
-                    <a href="{{ route('hospital.register') }}" class="inline-flex items-center px-7 py-3.5 rounded-xl bg-tealbrand hover:bg-tealbrand-light text-white font-bold text-sm shadow-md transition-all">
+                    <button type="button" onclick="openAuthModal('register', 'hospital')" class="inline-flex items-center px-7 py-3.5 rounded-xl bg-tealbrand hover:bg-tealbrand-light text-white font-bold text-sm shadow-md transition-all">
                         Post a Job <i class="fa-solid fa-arrow-right ml-2"></i>
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>

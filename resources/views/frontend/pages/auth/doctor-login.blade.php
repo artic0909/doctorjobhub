@@ -36,7 +36,7 @@
 
             <p class="mt-6 border-t border-[#e6eff8] pt-4 text-center text-sm text-[#4a6385]">
                 New to DrJobHub?
-                <a href="{{ route('doctor.register') }}" class="font-bold text-[#0e8a4e] hover:underline">Create Doctor Profile</a>
+                <button type="button" onclick="openAuthModal('register', 'doctor')" class="font-bold text-[#0e8a4e] hover:underline">Create Doctor Profile</button>
             </p>
         </div>
     </section>

@@ -15,9 +15,7 @@ Route::view('/terms-and-conditions', 'frontend.pages.terms')->name('terms');
 
 // Role-Specific Frontend Auth & Recovery Views
 Route::view('/doctor/login', 'frontend.pages.auth.doctor-login')->name('doctor.login');
-Route::view('/doctor/register', 'frontend.pages.auth.doctor-register')->name('doctor.register');
 Route::view('/hospital/login', 'frontend.pages.auth.hospital-login')->name('hospital.login');
-Route::view('/hospital/register', 'frontend.pages.auth.hospital-register')->name('hospital.register');
 Route::view('/account/forgot-password', 'frontend.pages.auth.forgot-password')->name('portal.forgot-password');
 
 Route::middleware(['auth', 'verified'])->group(function () {

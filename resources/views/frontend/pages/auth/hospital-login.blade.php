@@ -36,7 +36,7 @@
 
             <p class="mt-6 border-t border-[#e6eff8] pt-4 text-center text-sm text-[#4a6385]">
                 New hospital partner?
-                <a href="{{ route('hospital.register') }}" class="font-bold text-[#0b5ed7] hover:underline">Register Hospital (1 Free CV Unlock)</a>
+                <button type="button" onclick="openAuthModal('register', 'hospital')" class="font-bold text-[#0b5ed7] hover:underline">Register Hospital (1 Free CV Unlock)</button>
             </p>
         </div>
     </section>

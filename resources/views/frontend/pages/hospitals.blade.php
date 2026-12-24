@@ -12,9 +12,9 @@
                     <h1 class="hero-animate-delay-1 mt-2 text-2xl font-extrabold tracking-tight text-[#0f2d59] sm:text-4xl">Hospital Directory</h1>
                     <p class="hero-animate-delay-2 mt-2 max-w-2xl text-sm text-[#4a6385]">Browse accredited hospitals and promote your medical facility to doctors nationwide.</p>
                 </div>
-                <a href="{{ route('hospital.register') }}" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0b5ed7] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#084298]">
+                <button type="button" onclick="openAuthModal('register', 'hospital')" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0b5ed7] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#084298]">
                     Register &amp; Advertise Hospital &rarr;
-                </a>
+                </button>
             </div>
         </div>
     </section>

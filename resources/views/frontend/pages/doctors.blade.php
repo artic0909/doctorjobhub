@@ -16,9 +16,9 @@
                         Filter verified doctor profiles by speciality, location, qualification, and availability. View PDF CVs, shortlist candidates, and contact talent directly.
                     </p>
                 </div>
-                <a href="{{ route('hospital.register') }}" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0e8a4e] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#0a6e3d]">
+                <button type="button" onclick="openAuthModal('register', 'hospital')" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0e8a4e] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#0a6e3d]">
                     Register Hospital &amp; Claim 1 Free Unlock &rarr;
-                </a>
+                </button>
             </div>
         </div>
     </section>
@@ -99,9 +99,9 @@
                     </div>
                     <div class="mt-5 flex items-center justify-between border-t border-[#e6eff8] pt-3.5">
                         <span class="text-xs font-semibold text-[#647b99]">PDF CV Available</span>
-                        <a href="{{ route('hospital.register') }}" class="rounded-lg bg-[#0b5ed7] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#084298]">
+                        <button type="button" onclick="openAuthModal('register', 'hospital')" class="rounded-lg bg-[#0b5ed7] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#084298]">
                             Unlock CV &amp; Contact
-                        </a>
+                        </button>
                     </div>
                 </article>
             @endforeach

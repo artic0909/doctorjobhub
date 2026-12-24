@@ -13,8 +13,6 @@ it('renders all public frontend pages successfully', function (string $uri) {
     '/privacy-policy',
     '/terms-and-conditions',
     '/doctor/login',
-    '/doctor/register',
     '/hospital/login',
-    '/hospital/register',
     '/account/forgot-password',
 ]);
