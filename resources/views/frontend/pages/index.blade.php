@@ -94,31 +94,70 @@
                     Connecting verified doctors, surgeons, and healthcare specialists directly with accredited hospitals and clinics across India—with zero commission and transparent hiring.
                 </p>
 
-                {{-- Glassmorphic Interactive Job Search Bar --}}
-                <form id="heroSearchForm" onsubmit="handleHeroSearch(event)" class="glass-card rounded-2xl p-2.5 sm:p-3 shadow-glass max-w-2xl" role="search" aria-label="Search medical jobs">
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <div class="flex-1 flex items-center gap-2.5 bg-white rounded-xl px-3.5 py-3 border border-slate-200 focus-within:border-tealbrand focus-within:ring-2 focus-within:ring-tealbrand/15 transition-all">
-                            <i class="fa-solid fa-stethoscope text-tealbrand"></i>
-                            <label for="searchKeyword" class="sr-only">Specialty or Role</label>
-                            <input id="searchKeyword" type="text" placeholder="Specialty or Role (e.g. Cardiologist)" class="w-full text-sm text-navy placeholder-slate-400 focus:outline-none bg-transparent">
+                {{-- Glassmorphic Interactive Job Search Bar (Spacious 2-row responsive layout: full Searchbar + wide State / City / Specialization / Search) --}}
+                <form id="heroSearchForm" onsubmit="handleHeroSearch(event)" class="glass-card rounded-2xl p-3 sm:p-3.5 shadow-glass max-w-2xl" role="search" aria-label="Search medical jobs">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        {{-- Row 1: Spacious Searchbar --}}
+                        <div class="sm:col-span-12 flex items-center gap-2.5 bg-white rounded-xl px-4 py-3 border border-slate-200 focus-within:border-tealbrand focus-within:ring-2 focus-within:ring-tealbrand/15 transition-all">
+                            <i class="fa-solid fa-magnifying-glass text-tealbrand"></i>
+                            <label for="searchKeyword" class="sr-only">Search keyword, role or hospital</label>
+                            <input id="searchKeyword" type="text" placeholder="Search role, specialty, or hospital..." class="w-full text-sm text-navy placeholder-slate-400 focus:outline-none bg-transparent">
                         </div>
-                        <div class="sm:w-44 flex items-center gap-2.5 bg-white rounded-xl px-3.5 py-3 border border-slate-200 focus-within:border-tealbrand focus-within:ring-2 focus-within:ring-tealbrand/15 transition-all">
-                            <i class="fa-solid fa-location-dot text-tealbrand"></i>
-                            <label for="searchLocation" class="sr-only">Location</label>
-                            <select id="searchLocation" class="w-full text-sm text-navy focus:outline-none bg-transparent cursor-pointer">
-                                <option value="">All Locations</option>
-                                <option value="Bengaluru">Bengaluru</option>
+
+                        {{-- Row 2: Wide State Dropdown --}}
+                        <div class="sm:col-span-4 lg:col-span-3 flex items-center gap-2 bg-white rounded-xl px-3 py-2.5 border border-slate-200 focus-within:border-tealbrand focus-within:ring-2 focus-within:ring-tealbrand/15 transition-all">
+                            <i class="fa-solid fa-map text-tealbrand text-xs shrink-0"></i>
+                            <label for="searchState" class="sr-only">State</label>
+                            <select id="searchState" class="w-full min-w-0 text-sm text-navy focus:outline-none bg-transparent cursor-pointer">
+                                <option value="">All States</option>
+                                <option value="Karnataka">Karnataka</option>
                                 <option value="Delhi">Delhi NCR</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Rajasthan">Rajasthan</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="Haryana">Haryana</option>
+                            </select>
+                        </div>
+
+                        {{-- Row 2: Wide City Dropdown --}}
+                        <div class="sm:col-span-4 lg:col-span-3 flex items-center gap-2 bg-white rounded-xl px-3 py-2.5 border border-slate-200 focus-within:border-tealbrand focus-within:ring-2 focus-within:ring-tealbrand/15 transition-all">
+                            <i class="fa-solid fa-location-dot text-tealbrand text-xs shrink-0"></i>
+                            <label for="searchLocation" class="sr-only">City</label>
+                            <select id="searchLocation" class="w-full min-w-0 text-sm text-navy focus:outline-none bg-transparent cursor-pointer">
+                                <option value="">All Cities</option>
+                                <option value="Bengaluru">Bengaluru</option>
+                                <option value="Delhi">Delhi</option>
                                 <option value="Mumbai">Mumbai</option>
                                 <option value="Jaipur">Jaipur</option>
                                 <option value="Lucknow">Lucknow</option>
                                 <option value="Gurugram">Gurugram</option>
                             </select>
                         </div>
-                        <button type="submit" class="btn-sheen px-6 py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 shrink-0">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                            <span>Search Jobs</span>
-                        </button>
+
+                        {{-- Row 2: Wide Specialization Dropdown --}}
+                        <div class="sm:col-span-4 lg:col-span-4 flex items-center gap-2 bg-white rounded-xl px-3 py-2.5 border border-slate-200 focus-within:border-tealbrand focus-within:ring-2 focus-within:ring-tealbrand/15 transition-all">
+                            <i class="fa-solid fa-stethoscope text-tealbrand text-xs shrink-0"></i>
+                            <label for="searchSpecialization" class="sr-only">Specialization</label>
+                            <select id="searchSpecialization" class="w-full min-w-0 text-sm text-navy focus:outline-none bg-transparent cursor-pointer">
+                                <option value="">All Specializations</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="ICU Specialist">ICU Specialist</option>
+                                <option value="Radiology">Radiology</option>
+                                <option value="General Physician">General Physician</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Gynecology">Gynecology</option>
+                            </select>
+                        </div>
+
+                        {{-- Row 2: Search Button --}}
+                        <div class="sm:col-span-12 lg:col-span-2">
+                            <button type="submit" class="btn-sheen w-full h-full min-h-[42px] px-4 py-2.5 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span>Search</span>
+                            </button>
+                        </div>
                     </div>
                 </form>
 
@@ -691,17 +730,19 @@
 @push('scripts')
     <script>
         const jobsData = [
-            { id: 1, title: "Senior Cardiologist", hospital: "Apollo Hospitals", location: "Bengaluru", specialty: "Cardiology", type: "Full-Time", experience: "5–10 Years", salary: "₹3.5L – ₹5.0L / mo", posted: "2 days ago" },
-            { id: 2, title: "Orthopedic Surgeon", hospital: "Fortis Memorial", location: "Gurugram", specialty: "Orthopedics", type: "Consultant", experience: "4–8 Years", salary: "₹32L – ₹45L / yr", posted: "1 day ago" },
-            { id: 3, title: "Pediatric Consultant", hospital: "Manipal Hospital", location: "Jaipur", specialty: "Pediatrics", type: "Full-Time", experience: "3–7 Years", salary: "₹1.8L – ₹2.8L / mo", posted: "3 days ago" },
-            { id: 4, title: "ICU Intensivist", hospital: "Max Healthcare", location: "Delhi", specialty: "ICU Specialist", type: "Locum/Visiting", experience: "2–6 Years", salary: "₹1.6L – ₹2.5L / mo", posted: "5 hours ago" },
-            { id: 5, title: "Consultant Radiologist", hospital: "Medanta Hospital", location: "Lucknow", specialty: "Radiology", type: "Consultant", experience: "3–9 Years", salary: "₹2.8L – ₹4.2L / mo", posted: "4 days ago" },
-            { id: 6, title: "General Physician", hospital: "Kokilaben Hospital", location: "Mumbai", specialty: "General Physician", type: "Resident", experience: "1–4 Years", salary: "₹12L – ₹18L / yr", posted: "Just now" }
+            { id: 1, title: "Senior Cardiologist", hospital: "Apollo Hospitals", state: "Karnataka", location: "Bengaluru", specialty: "Cardiology", type: "Full-Time", experience: "5–10 Years", salary: "₹3.5L – ₹5.0L / mo", posted: "2 days ago" },
+            { id: 2, title: "Orthopedic Surgeon", hospital: "Fortis Memorial", state: "Haryana", location: "Gurugram", specialty: "Orthopedics", type: "Consultant", experience: "4–8 Years", salary: "₹32L – ₹45L / yr", posted: "1 day ago" },
+            { id: 3, title: "Pediatric Consultant", hospital: "Manipal Hospital", state: "Rajasthan", location: "Jaipur", specialty: "Pediatrics", type: "Full-Time", experience: "3–7 Years", salary: "₹1.8L – ₹2.8L / mo", posted: "3 days ago" },
+            { id: 4, title: "ICU Intensivist", hospital: "Max Healthcare", state: "Delhi", location: "Delhi", specialty: "ICU Specialist", type: "Locum/Visiting", experience: "2–6 Years", salary: "₹1.6L – ₹2.5L / mo", posted: "5 hours ago" },
+            { id: 5, title: "Consultant Radiologist", hospital: "Medanta Hospital", state: "Uttar Pradesh", location: "Lucknow", specialty: "Radiology", type: "Consultant", experience: "3–9 Years", salary: "₹2.8L – ₹4.2L / mo", posted: "4 days ago" },
+            { id: 6, title: "General Physician", hospital: "Kokilaben Hospital", state: "Maharashtra", location: "Mumbai", specialty: "General Physician", type: "Resident", experience: "1–4 Years", salary: "₹12L – ₹18L / yr", posted: "Just now" }
         ];
 
         let currentJobType = 'All';
         let currentKeyword = '';
+        let currentState = '';
         let currentLocation = '';
+        let currentSpecialization = '';
         let savedJobIds = new Set();
 
         function renderJobs() {
@@ -713,16 +754,18 @@
 
             const filtered = jobsData.filter(job => {
                 const matchesType = currentJobType === 'All' || job.type === currentJobType;
+                const matchesState = !currentState || job.state.toLowerCase() === currentState.toLowerCase();
                 const matchesLoc = !currentLocation || job.location.toLowerCase().includes(currentLocation.toLowerCase());
+                const matchesSpec = !currentSpecialization || job.specialty.toLowerCase() === currentSpecialization.toLowerCase();
                 const kw = currentKeyword.trim().toLowerCase();
                 const matchesKw = !kw ||
                     job.title.toLowerCase().includes(kw) ||
                     job.specialty.toLowerCase().includes(kw) ||
                     job.hospital.toLowerCase().includes(kw);
-                return matchesType && matchesLoc && matchesKw;
+                return matchesType && matchesState && matchesLoc && matchesSpec && matchesKw;
             });
 
-            resetBtn.classList.toggle('hidden', !(currentJobType !== 'All' || currentKeyword || currentLocation));
+            resetBtn.classList.toggle('hidden', !(currentJobType !== 'All' || currentKeyword || currentState || currentLocation || currentSpecialization));
             counter.textContent = `Showing ${filtered.length} verified ${filtered.length === 1 ? 'opportunity' : 'opportunities'} across India`;
 
             if (filtered.length === 0) {
@@ -770,14 +813,18 @@
         function handleHeroSearch(e) {
             e.preventDefault();
             currentKeyword = document.getElementById('searchKeyword').value;
+            currentState = document.getElementById('searchState').value;
             currentLocation = document.getElementById('searchLocation').value;
+            currentSpecialization = document.getElementById('searchSpecialization').value;
             renderJobs();
             document.getElementById('jobs').scrollIntoView({ behavior: 'smooth' });
         }
 
         function quickFilterSpecialty(specialty) {
-            currentKeyword = specialty;
-            document.getElementById('searchKeyword').value = specialty;
+            currentKeyword = '';
+            currentSpecialization = specialty;
+            document.getElementById('searchKeyword').value = '';
+            document.getElementById('searchSpecialization').value = specialty;
             renderJobs();
             document.getElementById('jobs').scrollIntoView({ behavior: 'smooth' });
         }
@@ -796,9 +843,13 @@
         function clearAllFilters() {
             currentJobType = 'All';
             currentKeyword = '';
+            currentState = '';
             currentLocation = '';
+            currentSpecialization = '';
             document.getElementById('searchKeyword').value = '';
+            document.getElementById('searchState').value = '';
             document.getElementById('searchLocation').value = '';
+            document.getElementById('searchSpecialization').value = '';
             const firstTab = document.querySelector('.job-tab');
             if (firstTab) setJobTypeFilter('All', firstTab);
             else renderJobs();
